@@ -23,7 +23,7 @@ description: "在同一項調查中追蹤相關告警、分析結果與修正提
   <img src="/assets/screenshots/investigation-alerts.webp" alt="調查詳細資料，顯示七筆告警、沒有 PR，以及 Cloud Logging 連結" width="380" />
 </Frame>
 
-對話會顯示調查過程與結果。若頁面上有訊息輸入框（**Ask about this investigation…**），你可以在這裡追問，後續對話會沿用同一項調查。告警會先完成分派，對話才會出現；因此新收集的告警在調查開始前，會暫時顯示為 **Incoming alert**。
+對話會顯示調查過程與結果。任何成員都可以在訊息輸入框（**Ask about this investigation…**）輸入追問並按 Enter，後續對話會沿用同一項調查。Corvo 正在工作時，按 Enter 會把訊息排入佇列，待這次執行結束後處理；**Add to this run**（Mac 為 ⌘ Enter，其他系統為 Ctrl Enter）則會把訊息送進正在進行的執行。選擇 **Stop** 可停止執行。告警會先完成分派，對話才會出現；因此新收集的告警在調查開始前，會暫時顯示為 **Incoming alert**。
 
 **Done** 代表最近一次執行已得出答案，不代表服務已修好。執行也可能以修正提案、沒有答案或失敗結束，或被停止。請閱讀結果並審查 PR，再決定是否部署。
 
