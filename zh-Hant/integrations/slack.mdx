@@ -1,0 +1,28 @@
+---
+title: "Slack"
+description: "將告警傳送到 Slack 頻道，並在 Slack 工作區向 Corvo 提問。"
+---
+
+管理員可將一個 Slack 工作區連接到 Corvo 工作區。Corvo 會將告警與每日報告傳送到一個 Slack 頻道；在它已加入的任何頻道中被提及時，也會回答問題。
+
+## 連接 Slack
+
+1. 開啟 **Connectors**，在 **Notifications and chat** 下的 **Slack** 選擇 **Connect**。
+2. 在 Slack 的安裝頁面，選擇你的 Slack 工作區，以及要接收告警的頻道。
+3. 回到 Corvo，確認 Slack 列顯示 **Alerts to**，後面接著你的頻道。
+
+在 Slack 頁面選擇 **Send test**，傳送測試訊息。若 Slack 表示 Corvo 不在該頻道中，請在該頻道輸入 `/invite @Corvo`，再重新傳送測試。告警不會傳送到與其他組織共用的頻道。
+
+## 向 Corvo 提問
+
+在 Corvo 已加入的任何頻道中，提及 `@Corvo` 並附上問題。Corvo 會在該訊息的討論串中回覆。在告警的討論串中回覆，則會延續該項調查。已連接 Slack 工作區的成員與訪客都可以提問，並共用這個 Corvo 工作區的工具權限。
+
+| 操作 | 指令 |
+| --- | --- |
+| 停止正在執行的回合 | `/corvo stop` |
+| 從下一步調整執行方向 | `/corvo steer 先檢查日誌` |
+| 要求每日報告（回覆只有你看得到） | `/corvo daily-report` |
+
+在告警的討論串中，請改為輸入 `@Corvo /stop` 或 `@Corvo /steer …`。
+
+**Disconnect Slack** 會停止 Corvo 傳送訊息到該頻道，並移除它對該 Slack 工作區的存取權。

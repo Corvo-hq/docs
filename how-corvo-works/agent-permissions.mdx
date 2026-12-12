@@ -5,39 +5,50 @@ description: "Control the Git and GitHub operations available to Corvo."
 
 ## Configure allowed operations
 
-Open **Permissions** in the sidebar. An admin can enable or disable each operation; other members can review the settings. Changes save as you update each switch. If saving fails, the interface restores the previous value and displays an error.
+Open **Agent → Permissions**. An admin chooses a preset or enables and disables each operation; other members can review the settings.
 
-These controls govern the agent's Git and GitHub operations. Repository access also depends on the Corvo GitHub App installation and the repositories in [Agent environment](/integrations/github).
+- **Investigate only:** Corvo can branch and commit in its sandbox. It can't push.
+- **Draft fixes** (default): Corvo pushes branches and opens draft PRs and issues.
+- **Custom:** Shows a switch for each operation.
 
-<Frame caption="Repository access, prepared environments, and allowed actions are configured separately.">
-  ![GitHub App access, Agent environment preparation, and Git and GitHub permission controls](/assets/diagrams/agent-access.svg)
+Changes save as you update each switch. Operations that can ship or destroy work ask for confirmation before they are turned on. If saving fails, the interface restores the previous value and displays an error.
+
+These controls govern the agent's Git and GitHub operations in every repo the GitHub App reaches. They do not cover PR comments and reviews, marking a PR ready, or MCP servers. Repository access also depends on the Corvo GitHub App installation and the [repos Corvo works in](/integrations/github).
+
+<Frame caption="Repository access, prepared repos, and allowed actions are configured separately.">
+  ![GitHub App access, the repos Corvo works in, and Git and GitHub permission controls](/assets/diagrams/agent-access.svg)
 </Frame>
 
-## Git permissions
+## Stays in the sandbox
 
 | Permission | What it allows | Effect |
 | --- | --- | --- |
-| Create branch | Create local branches for a fix. | Gives the agent a branch for its changes. |
-| Checkout branch | Switch to an existing branch. | Changes the branch used for local work. |
-| Commit | Create local commits. | Records changes locally. |
-| Push | Push commits to a remote branch. | Makes the commits available to people with repository access. |
-| Create tag | Create and push Git tags. | May trigger CI or deployment workflows configured for tags. |
-| Delete branch | Delete local or remote branches. | Can remove branches containing work. |
+| Create branches | Create local branches for a fix. | Gives the agent a branch for its changes. |
+| Check out branches | Switch to an existing branch. | Changes the branch used for local work. |
+| Commit | Create local commits. | Records changes locally until pushed. |
 
-## GitHub permissions
+## Visible to your team
 
 | Permission | What it allows | Effect |
 | --- | --- | --- |
-| Create draft PR | Open draft pull requests. | Makes a proposed fix available for review. |
-| Edit PR | Change PR metadata such as its title and body. | Updates the PR's description and details. |
-| Create issue | Open GitHub issues. | Adds an issue to the repository. |
-| Merge PR | Merge pull requests. | Applies the PR's changes to its target branch. |
-| Create release | Publish GitHub releases. | Creates a release in the repository. |
-| Delete release | Delete GitHub releases. | Removes a release. |
-| Rerun workflow | Rerun GitHub Actions workflows. | May rerun a deployment pipeline. |
+| Push | Push commits to a remote branch, including the default branch and force pushes. | Makes the commits available to people with repository access. |
+| Open draft PRs | Open draft pull requests. | Makes a proposed fix available for review. |
+| Edit PRs | Change titles, bodies, and branches of open PRs. | Updates the PR's description and details. |
+| Open issues | Open GitHub issues. | Adds an issue to the repository. |
+
+## Can ship or destroy
+
+| Permission | What it allows | Effect |
+| --- | --- | --- |
+| Merge PRs | Merge pull requests. | Ships a change without review. |
+| Create tags | Create and push Git tags. | May trigger CI or deployment workflows configured for tags. |
+| Create releases | Publish GitHub releases. | Creates a release in the repository. |
+| Delete releases | Delete GitHub releases. | Removes a published release. |
+| Delete branches | Delete local or remote branches. | Can remove branches containing work. |
+| Run workflows | Start or rerun GitHub Actions workflows. | May run a deployment pipeline. |
 
 ## Check a blocked operation
 
-If Corvo cannot perform an operation, review the corresponding permission and the GitHub App's repository access. For a fix PR, check the permissions needed to create a branch, commit, push, and create a draft PR.
+If Corvo cannot perform an operation, review the corresponding permission and the GitHub App's repository access. For a fix PR, check the permissions needed to create branches, commit, push, and open draft PRs.
 
 Enable an operation only when you want the agent to be able to perform it in repositories it can access.

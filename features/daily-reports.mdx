@@ -3,30 +3,37 @@ title: "Daily reports"
 description: "Review the previous 24 hours of errors and their handling."
 ---
 
-A daily report summarizes the previous 24 hours of error activity. It groups related errors, shows occurrence counts and handling status, and includes available Cloud Logging or PR links.
+A daily report summarizes the previous 24 hours of error activity. It shows alert, investigation, and PR counts, alerts by hour, what needs you and what was handled, and the distinct errors with available Cloud Logging or PR links.
 
 ## Schedule delivery
 
-Open **Settings → Daily report** in your workspace. Choose a **Timezone**, turn on **Scheduled push**, and set a **Push time**. Leave Scheduled push off if you only want reports on demand. The workspace's timezone determines the local calendar day used in report history.
+Open **Reports** in your workspace. The header shows the current schedule, such as **Every day at 09:00**. An editor or admin selects **Change** and sets **Time**, or chooses **Off** if you only want reports on demand. The workspace's **Time zone**, under **Settings → General**, determines the schedule and the local calendar day used in report history.
 
-<Frame caption="Set the timezone and local push time in Settings.">
+<Frame caption="An earlier version of the schedule settings. The schedule is now set from Reports → Change.">
   ![Daily report settings with Timezone and Push time](/assets/screenshots/report-schedule.webp)
 </Frame>
 
-Reports use the same delivery order as investigation alerts: the bound Discord channel first, then the Telegram Notify bot, then the Telegram Agent bot as a fallback. Telegram destinations can be a DM or group. You can also read the report in Corvo.
+Reports go to the same places as investigation alerts: each connected Discord channel, Telegram Alerts bot chat, and Slack channel. Telegram destinations can be a DM or group. With no chat connected, the report stays in Corvo. You can always read the report in Corvo.
 
 ## Request and read a report
 
-When the Agent bot is bound to a DM, send `/daily_report` in that DM to generate a report on demand. This command is not supported in groups. If generation is already running or a cooldown applies, follow the bot's response before asking again.
+To generate a report on demand:
 
-Open **Daily reports** in Corvo. **Report history** lists the newest reports first, one per local calendar day. Open a report to read its time range, summary, and error groups. Follow a group's **Pull request** or **Error log** link when available. A **PR OPEN** label means the proposed fix still needs review.
+- **Telegram:** When the Chat bot is connected to a DM, send `/daily_report` in that DM. This command is not supported in groups.
+- **Discord:** Use `/daily-report` in the connected server. Only you see the reply.
+- **Slack:** Use `/corvo daily-report`. Only you see the reply.
+- **Corvo:** An editor or admin selects **Generate report** on **Reports**.
 
-<Frame caption="Report history, ordered by local date">
+If generation is already running or a cooldown applies, follow the response before asking again.
+
+Open **Reports** in Corvo. The list shows the newest reports first, one per local calendar day. Open a report to read its time range, summary, and the investigations that need you or were handled. Expand the distinct errors to follow a **Pull request** or **Error log** link when available. A PR marked **Open** still needs review.
+
+<Frame caption="An earlier version of the report list, ordered by local date">
   ![Daily report history ordered by local date](/assets/screenshots/reports-list.png)
 </Frame>
 
-<Frame caption="Report summary and the first error group; the service hostname is hidden.">
+<Frame caption="An earlier version of the report page; the service hostname is hidden.">
   ![Daily report detail with summary, occurrence count, and an Error log link](/assets/screenshots/report-detail.webp)
 </Frame>
 
-If a scheduled report does not arrive, check the notification destination, timezone, and Scheduled push setting in **Settings**. For a bound DM, use `/daily_report` to test on-demand delivery.
+If a scheduled report does not arrive, check the connected chats in **Connectors**, the time zone in **Settings → General**, and the schedule in **Reports**. Use an on-demand command to test delivery.

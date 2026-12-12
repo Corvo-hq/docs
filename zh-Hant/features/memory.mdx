@@ -1,22 +1,22 @@
 ---
 title: "記憶"
-description: "讓核准的長期事實供對話與調查使用。"
+description: "讓長期事實供對話與調查使用。"
 ---
 
-從工作區側欄開啟 **Memory**，管理 Agent 長期使用的事實，例如服務程式碼所在的儲存庫，或已知的維運限制。生效中的事實會提供給對話、告警調查與告警分派流程。
+開啟 **Agent → Memory**，管理 Agent 長期使用的事實，例如服務程式碼所在的儲存庫，或已知的維運限制。這些事實會提供給對話、告警調查與告警分派流程。
 
 ## 新增或審核事實
 
-Editor 或 Admin 可輸入事實並選擇 **Add fact**。Agent 執行任務時也可以提出新事實。預設情況下，Agent 提案會留在 **Review agent proposals**，等待 Editor 或 Admin 核准或拒絕；待審核的內容不會影響後續執行。
+Editor 或 Admin 可選擇 **Add fact**，並輸入 **Name**、**Type**、**Description** 與 **Fact**。名稱日後無法變更。Agent 執行任務時也可以新增、修改或刪除事實；這些變更會立即生效。
 
-<Frame caption="關閉自動核准時，提案會等待 Approve 或 Reject；範例事實已遮蔽。">
+<Frame caption="較早版本的 Memory，當時 Agent 的變更需要核准。現在變更會直接生效。">
   ![Memory 審核設定，顯示自動核准關閉、待審核提案與 Approve 和 Reject 按鈕](/assets/screenshots/memory-review.webp)
 </Frame>
 
-Editor 或 Admin 可以編輯或移除生效中的事實。Agent 若提議替換或移除，原事實會持續生效，直到提案獲得核准。核准前請根據自己的證據確認內容。
+Editor 或 Admin 可以編輯或移除事實。在事實上選擇 **Show history**，可查看它的先前版本（包含 Agent 做的變更），並還原其中一個版本。請根據自己的證據確認 Agent 寫入的事實。
 
-## 自動核准
+## 自動整理
 
-管理員可啟用 **Approve agent proposals automatically**。啟用後，Agent 新增、修改或移除事實會立即生效，也可能改動成員撰寫的事實。告警、日誌與網頁可能包含其他人提供的文字；請依團隊的審核需求決定是否啟用。
+Corvo 也會自行整理記憶：例如記憶快滿時，它可能改寫、合併、縮短或刪除事實。每次整理都會顯示整理前後的內容。Editor 或 Admin 可選擇 **Undo tidy-up** 復原。告警、日誌與網頁可能包含其他人提供的文字，請檢查 Agent 新增或變更的內容。
 
-每項事實請保持簡短、具體。長期有效的資訊放在 Memory；指示 Agent 如何工作，請使用[自訂指示](/zh-Hant/features/agent-settings)。
+每項事實請保持簡短、具體。長期有效的資訊放在 Memory；指示 Agent 如何工作，請使用[指示](/zh-Hant/features/agent-settings)。

@@ -3,9 +3,9 @@ title: "Discord conversations"
 description: "Mention Corvo in a channel or continue an investigation in its thread."
 ---
 
-After [binding a Discord channel](/integrations/discord), you can ask questions in channels on that server and follow up on individual alerts. The same Corvo bot handles both.
+After [connecting a Discord channel](/integrations/discord), you can ask questions in channels on that server and follow up on individual alerts. The same Corvo bot handles both.
 
-<Frame caption="A channel mention starts a general conversation; a reply to an alert opens its investigation thread.">
+<Frame caption="A channel mention starts a general conversation; each alert has its own investigation thread.">
   ![Discord channel conversations and investigation threads](/assets/diagrams/discord-conversations.svg)
 </Frame>
 
@@ -21,12 +21,14 @@ For example: “@Corvo how many checkout payments failed in the last hour?” Gi
 
 ## Continue an investigation
 
-1. Find the investigation alert in the bound alert channel.
-2. Use Discord's **Reply** action on that alert and send your question.
-3. Corvo opens a thread for the alert. Continue the discussion inside it; you do not need to mention the bot on each reply.
+1. Find the investigation alert in the connected alert channel.
+2. Open the alert's thread, which Corvo creates when it posts the alert, and send your question. Using Discord's **Reply** action on the alert also reaches that thread.
+3. Continue the discussion inside the thread; you do not need to mention the bot on each reply.
 
 This thread uses the investigation's conversation, including its prior work. A general channel mention uses the channel's separate history. If Corvo says the alert is still being assigned, send your question again after the investigation is available. Older alerts from before investigations are read-only; ask about them in a new channel conversation.
 
 ## Stop or redirect work
 
 Use `/stop` in the channel or thread whose active turn you want to stop. Use `/steer` and fill in **instruction** to change what Corvo should do from its next step, such as “Check the deployed revision before editing.” Normal follow-up messages can wait while a turn is running.
+
+Use `/daily-report` to request a daily report; only you see the reply. See [Daily reports](/features/daily-reports).

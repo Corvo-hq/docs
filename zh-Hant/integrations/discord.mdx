@@ -3,33 +3,33 @@ title: "Discord"
 description: "指定告警頻道，並在伺服器中與 Corvo 對話。"
 ---
 
-管理員可為工作區綁定一個 Discord 告警頻道。一個 Discord 伺服器只能對應一個 Corvo 工作區。同一個 Bot 同時負責傳送告警與回答問題。
+管理員可為工作區連接一個 Discord 告警頻道。一個 Discord 伺服器只能對應一個 Corvo 工作區。同一個 Bot 同時負責傳送告警與回答問題。
 
 ## 邀請 Bot 並選擇頻道
 
-1. 開啟 **Integrations → Discord**。
-2. 若 Bot 尚未加入伺服器，選擇 **Invite bot**，完成 Discord 授權流程。回到 Corvo，選擇 **Check again**。
-3. 先選擇伺服器，再選擇要接收調查告警的頻道。清單只顯示 Bot 可以發送訊息的頻道。
-4. 選擇 **Save channel**。
+1. 開啟 **Connectors**，在 **Notifications and chat** 下的 **Discord** 選擇 **Connect**。
+2. 若 Bot 尚未加入伺服器，選擇 **Invite bot**，完成 Discord 授權流程。
+3. 選擇 **Copy code**。在要接收調查告警的頻道中輸入 `/connect` 並貼上代碼。執行指令的人需要具備管理該伺服器的權限，因此請只將代碼交給具備此權限的人。
+4. Discord 會向執行指令的人確認連接結果。回到 Corvo；頻道連接成功後，對話框就會停止等待。
 
-<Frame caption="先選伺服器，再選告警頻道；圖中的伺服器名稱已遮蔽。">
+<Frame caption="舊版 Discord 連接器畫面，當時使用伺服器與頻道選擇器；圖中的伺服器名稱已遮蔽。">
   ![Discord 伺服器與頻道選擇器，以及 Refresh 和 Save channel 按鈕](/assets/screenshots/discord-binding.webp)
 </Frame>
 
-儲存後，卡片會顯示 **CHANNEL BOUND**。旁邊的識別值代表所選伺服器與頻道。
+現在 Discord 列應顯示 **Alerts and chat in**，後面接著你的頻道與伺服器。
 
-<Frame caption="CHANNEL BOUND 代表告警目的地已儲存；識別值已遮蔽。">
+<Frame caption="舊版已連接的 Discord 連接器畫面；識別值已遮蔽。">
   ![綁定後的 Discord 整合，顯示 Channel bound 與 Disconnect](/assets/screenshots/discord-bound.webp)
 </Frame>
 
 ## 確認連接成功
 
-在該伺服器中，找一個 Bot 有權存取的頻道，提及 Corvo 並提出問題。Bot 應在同一頻道回覆。指定告警頻道收到調查通知後，可使用該訊息的**回覆**功能，開啟調查討論串。兩種操作方式請參閱 [Discord 對話](/zh-Hant/features/discord)。
+在 Discord 頁面選擇 **Send test**，傳送測試訊息。在該伺服器中，找一個 Bot 有權存取的頻道，提及 Corvo 並提出問題。Bot 應在同一頻道回覆。已連接頻道中的每則調查告警都會開啟各自的討論串。兩種操作方式請參閱 [Discord 對話](/zh-Hant/features/discord)。
 
-Discord 綁定會優先於 Telegram 接收調查告警與每日報告。Telegram 一般對話仍使用已綁定的 Agent bot。
+告警與每日報告會傳送到每個已連接的聊天目的地，因此 Discord 會與 Telegram Alerts bot 或 Slack 目的地一起收到。Telegram 一般對話仍使用已連接的 Chat bot。
 
 ## 更換頻道與疑難排解
 
-選擇 **Disconnect**，再重新選擇並儲存伺服器與頻道。找不到伺服器時，請確認 Bot 已加入，且該伺服器未綁定其他工作區。找不到頻道時，請檢查 Bot 是否具有查看頻道與傳送訊息的權限，再選擇 **Refresh**。
+選擇 **Disconnect Discord**，再重新連接，並在新頻道以新的代碼執行 `/connect`。若沒有收到回覆，請確認 Bot 已加入伺服器，再重新執行 `/connect`。已連接到其他 Corvo 工作區的伺服器，必須先在該工作區中斷連接。若頻道無法使用，請檢查 Bot 是否具有查看頻道與傳送訊息的權限。
 
 若 Bot 能發送告警卻無法開啟調查討論串，請檢查它是否可以建立公開討論串，以及在討論串內傳送訊息。

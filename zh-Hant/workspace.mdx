@@ -3,26 +3,26 @@ title: "工作區與成員"
 description: "邀請團隊成員並管理工作區權限。"
 ---
 
-Corvo 的設定與整合都屬於工作區。使用側欄上方的切換器，可切換或建立工作區。每個工作區有自己的成員、整合、Agent 設定與調查紀錄。
+Corvo 的設定與連接器都屬於工作區。使用側欄上方的切換器可切換工作區，或選擇 **Create workspace** 建立新的工作區；你會成為新工作區的管理員。若登入時還沒有工作區，Corvo 會請你建立一個；若要加入團隊的工作區，請該工作區的管理員邀請你。每個工作區有自己的成員、連接器、Agent 設定與調查紀錄。
 
 ## 邀請成員
 
-1. 從工作區側欄開啟 **Members**。
-2. 在 **Invite** 輸入對方的電子郵件地址，選擇 **Viewer**、**Editor** 或 **Admin**。
-3. 選擇 **Send invite**。頁面會分別列出成員與待接受的邀請。邀請連結有效七天；再次邀請同一地址會取代先前的連結。
+1. 開啟 **Settings → Members**。
+2. 選擇 **Invite member**。輸入對方的電子郵件地址，並在 **Role** 選擇 **Viewer**、**Editor** 或 **Admin**。
+3. 選擇 **Send invite**。邀請會列在 **Pending** 分頁，與成員分開顯示。連結七天後失效。若要寄送新連結給同一地址，請在該待接受邀請選擇 **Resend**；只有最新的連結有效。**Revoke invite** 可取消邀請。
 
-<Frame caption="寄出邀請前，先選擇成員角色。">
+<Frame caption="舊版邀請表單。目前改用 Invite member 對話框，角色的選擇方式相同。">
   ![邀請表單，顯示電子郵件、角色選單與 Send invite](/assets/screenshots/workspace-invite.webp)
 </Frame>
 
-管理員可以在 **Members** 變更成員角色或移除存取權。
+管理員可以在 **Members** 變更成員角色或移除存取權。任何成員都可以離開工作區。工作區至少需要一位管理員。
 
 ## 選擇角色
 
 | 角色 | 權限 |
 | --- | --- |
 | Viewer | 查看工作區資料並使用 Agent。 |
-| Editor | 具有 Viewer 權限，並可管理指示、技能、記憶與 MCP 伺服器。 |
-| Admin | 具有 Editor 權限，並可管理成員、整合與 Agent 權限。 |
+| Editor | 具有 Viewer 權限，並可管理指示、技能、記憶、MCP 伺服器、時區與報告排程，以及關閉調查或將調查設為靜音。 |
+| Admin | 具有 Editor 權限，並可管理成員、連接器與 Agent 權限，以及工作區的名稱、網址與刪除。 |
 
 只有需要管理已連接帳號及 Agent 操作範圍的人，才應擁有 Admin 角色。Git 與 GitHub 的個別開關請參閱 [Agent 權限](/zh-Hant/how-corvo-works/agent-permissions)。

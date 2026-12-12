@@ -5,39 +5,50 @@ description: "控制 Corvo 可以執行的 Git 與 GitHub 操作。"
 
 ## 設定允許的操作
 
-從側欄開啟 **Permissions**。管理員可以使用開關決定是否允許各項操作；其他成員可查看設定。每次切換後系統會儲存變更。若儲存失敗，介面會恢復原設定並顯示錯誤。
+開啟 **Agent → Permissions**。管理員可以選擇預設組合，或逐項開啟、關閉各項操作；其他成員可查看設定。
 
-這些設定控制 Agent 可以執行的 Git 與 GitHub 操作。實際可存取的儲存庫還取決於 Corvo GitHub App 的安裝範圍，以及 [Agent environment](/zh-Hant/integrations/github) 中加入的儲存庫。
+- **Investigate only**：Corvo 可以在沙箱中建立分支與 commit，但無法推送。
+- **Draft fixes**（預設）：Corvo 會推送分支，並開啟草稿 PR 與 issue。
+- **Custom**：顯示每項操作的開關。
 
-<Frame caption="儲存庫範圍、預先準備的環境與允許的操作分開設定。">
-  ![GitHub App、Agent environment 與 Permissions 各自控制的範圍](/assets/diagrams/agent-access-zh.svg)
+每次切換後系統會儲存變更。可能讓變更上線或破壞工作內容的操作，開啟前會要求確認。若儲存失敗，介面會恢復原設定並顯示錯誤。
+
+這些設定控制 Agent 在 GitHub App 可存取的所有儲存庫中，可以執行的 Git 與 GitHub 操作。PR 留言與審查、將 PR 標示為可審查，以及 MCP 伺服器，都不在這些設定範圍內。實際可存取的儲存庫還取決於 Corvo GitHub App 的安裝範圍，以及 [Corvo 使用的儲存庫](/zh-Hant/integrations/github)。
+
+<Frame caption="儲存庫範圍、預先準備的儲存庫與允許的操作分開設定。">
+  ![GitHub App、Repos Corvo works in 與 Permissions 各自控制的範圍](/assets/diagrams/agent-access-zh.svg)
 </Frame>
 
-## Git 權限
+## 留在沙箱內
 
 | 權限 | 允許的操作 | 影響 |
 | --- | --- | --- |
-| Create branch | 為修復建立本機分支。 | 提供 Agent 用來修改程式碼的分支。 |
-| Checkout branch | 切換至現有分支。 | 變更本機工作使用的分支。 |
-| Commit | 建立本機 commit。 | 在本機記錄程式碼變更。 |
-| Push | 將 commit 推送至遠端分支。 | 讓具有儲存庫權限的人員可以查看 commit。 |
-| Create tag | 建立並推送 Git tag。 | 可能觸發為 tag 設定的 CI 或部署流程。 |
-| Delete branch | 刪除本機或遠端分支。 | 可能移除包含工作內容的分支。 |
+| Create branches | 為修復建立本機分支。 | 提供 Agent 用來修改程式碼的分支。 |
+| Check out branches | 切換至現有分支。 | 變更本機工作使用的分支。 |
+| Commit | 建立本機 commit。 | 在推送前於本機記錄程式碼變更。 |
 
-## GitHub 權限
+## 團隊可見
 
 | 權限 | 允許的操作 | 影響 |
 | --- | --- | --- |
-| Create draft PR | 建立草稿 PR。 | 讓團隊可以審查修復提案。 |
-| Edit PR | 修改 PR 的標題、內容等資料。 | 更新 PR 說明與相關資訊。 |
-| Create issue | 建立 GitHub issue。 | 在儲存庫中新增 issue。 |
-| Merge PR | 合併 PR。 | 將 PR 的變更套用至目標分支。 |
-| Create release | 發布 GitHub release。 | 在儲存庫中建立 release。 |
-| Delete release | 刪除 GitHub release。 | 移除已建立的 release。 |
-| Rerun workflow | 重新執行 GitHub Actions workflow。 | 可能重新執行部署流程。 |
+| Push | 將 commit 推送至遠端分支，包含預設分支與強制推送。 | 讓具有儲存庫權限的人員可以查看 commit。 |
+| Open draft PRs | 建立草稿 PR。 | 讓團隊可以審查修復提案。 |
+| Edit PRs | 修改開啟中 PR 的標題、內容與分支。 | 更新 PR 說明與相關資訊。 |
+| Open issues | 建立 GitHub issue。 | 在儲存庫中新增 issue。 |
+
+## 可能上線或造成破壞
+
+| 權限 | 允許的操作 | 影響 |
+| --- | --- | --- |
+| Merge PRs | 合併 PR。 | 未經審查就讓變更上線。 |
+| Create tags | 建立並推送 Git tag。 | 可能觸發為 tag 設定的 CI 或部署流程。 |
+| Create releases | 發布 GitHub release。 | 在儲存庫中建立 release。 |
+| Delete releases | 刪除 GitHub release。 | 移除已發布的 release。 |
+| Delete branches | 刪除本機或遠端分支。 | 可能移除包含工作內容的分支。 |
+| Run workflows | 啟動或重新執行 GitHub Actions workflow。 | 可能執行部署流程。 |
 
 ## 檢查被阻擋的操作
 
-如果 Corvo 無法執行某項操作，請檢查對應權限，以及 GitHub App 的儲存庫存取範圍。若要建立修復 PR，請確認 Agent 可以建立分支、建立 commit、推送分支，以及建立草稿 PR。
+如果 Corvo 無法執行某項操作，請檢查對應權限，以及 GitHub App 的儲存庫存取範圍。若要建立修復 PR，請確認 Agent 可以建立分支、建立 commit、推送分支，以及開啟草稿 PR。
 
 請只開啟你希望 Agent 在已授權儲存庫中執行的操作。

@@ -3,103 +3,112 @@ title: "Google Cloud"
 description: "授予讀取權，串流指定的 Cloud Run、GKE 或 Compute Engine 錯誤。"
 ---
 
-Google Cloud 設定分成兩部分：**讀取權**讓 Corvo 在調查時查詢資料；**告警串流**只轉送你選定來源的日誌，讓新錯誤能自動開始調查。六步驟設定頁提供 **Manual · Console** 和 **Script · gcloud** 兩種操作方式，都不需要服務帳戶金鑰。
+Google Cloud 設定分成兩部分：**讀取權**讓 Corvo 在調查時查詢資料；**告警串流**只轉送你選定來源的日誌，讓新錯誤能自動開始調查。步驟 1–4 可選擇 **Run one script in Cloud Shell** 或 **Use the Console** 兩種操作方式，都不需要服務帳戶金鑰。
 
 ## 開始前
 
-請備妥 Google Cloud 專案 ID，並確認你可以啟用 API、建立服務帳戶、授予 IAM 角色，以及建立或編輯 Cloud Logging 日誌接收器。開啟 **Integrations → GCP Cloud Logging → Manage**。
+請備妥 Google Cloud 專案 ID，並確認你可以啟用 API、建立服務帳戶、授予 IAM 角色，以及建立或更新 Cloud Logging 日誌接收器。由管理員開啟 **Connectors**，在 **Google Cloud** 選擇 **Connect**，即會開啟 **Set up Google Cloud**。
 
 ## 選擇讀取權
 
-輸入 **GCP project ID**。Cloud Logging 為必要項目；其他服務依 Agent 調查需求選擇：
+在 **Connect Google Cloud** 下輸入 **Project ID**，例如 `northwind-prod`（請填專案 ID，而非專案名稱）。Cloud Logging 固定開啟。在 **Services** 下保留 Agent 需要讀取的其他服務：
 
-| 服務 | API | 授予 `corvo-agent` 的角色 |
+| 服務 | API | 授予 Corvo 服務帳戶的角色 |
 | --- | --- | --- |
-| Cloud Logging | `logging.googleapis.com` | `roles/logging.viewer` |
-| Cloud Run | `run.googleapis.com` | `roles/run.viewer` |
-| Cloud Monitoring | `monitoring.googleapis.com` | `roles/monitoring.viewer` |
-| Cloud Trace | `cloudtrace.googleapis.com` | `roles/cloudtrace.user` |
+| Cloud Logging | `logging.googleapis.com` | Logs Viewer（`roles/logging.viewer`） |
+| Cloud Run | `run.googleapis.com` | Cloud Run Viewer（`roles/run.viewer`） |
+| Cloud Monitoring | `monitoring.googleapis.com` | Monitoring Viewer（`roles/monitoring.viewer`） |
+| Cloud Trace | `cloudtrace.googleapis.com` | Cloud Trace User（`roles/cloudtrace.user`） |
 
-模擬身分還需要 IAM Service Account Credentials API（`iamcredentials.googleapis.com`）。這裡選的是調查時可讀取的資料；第六步才會選擇要串流的日誌。選擇 **Continue**。
+模擬身分還需要 IAM Service Account Credentials API（`iamcredentials.googleapis.com`）。Cloud Trace User 不是唯讀角色，也能編輯追蹤範圍與報告。這裡選的是調查時可讀取的資料；第六步才會選擇要串流的日誌。選擇 **Use this project**。
 
 ## 步驟 1：啟用 API
 
-使用 **Manual · Console** 時，逐一開啟 API 連結，在 Corvo 顯示的專案中選擇 **Enable**。清單包含 Cloud Logging、IAM Service Account Credentials，以及你選擇的其他服務。使用 **Script · gcloud** 時，在已登入該專案的 Cloud Shell 或終端機執行頁面產生的指令。完成後回到 Corvo，選擇 **Continue**。
+使用 **Run one script in Cloud Shell** 時，一個指令碼即可完成步驟 1–4。選擇 **Copy script** 或 **Open Cloud Shell**，以專案管理員身分在 Cloud Shell 執行。指令碼會啟用 API、在服務帳戶不存在時建立帳戶、授予角色，並允許 Corvo 使用該帳戶。接著前往[步驟 5](#步驟-5：檢查設定)。
 
-<Frame caption="Manual · Console 列出要啟用的 API；圖中的專案 ID 已遮蔽。">
+使用 **Use the Console** 時，步驟 1–4 會顯示為四列。開啟每一列的 Console 連結，完成該步驟後勾選該列。此步驟請選擇 **Enable all N APIs**，在 Corvo 顯示的專案中啟用。清單包含 Cloud Logging、IAM Service Account Credentials，以及你選擇的其他服務。
+
+<Frame caption="舊版 Console 方式畫面，每個 API 各有一個連結；圖中的專案 ID 已遮蔽。">
   ![啟用 API 步驟，顯示 Logging、IAM Credentials、Run、Monitoring 與 Trace 連結](/assets/screenshots/gcp-api-console.webp)
 </Frame>
 
-<Frame caption="Script · gcloud 會產生同一組 API 的啟用指令。">
+<Frame caption="舊版指令碼方式畫面，每個步驟各產生一段指令。">
   ![Script 模式顯示產生的 gcloud services enable 指令](/assets/screenshots/gcp-api-script.webp)
 </Frame>
 
 ## 步驟 2：建立服務帳戶
 
-建立帳戶 ID 為 `corvo-agent` 的服務帳戶。Corvo 會顯示完整電子郵件地址：
+建立服務帳戶，帳戶 ID 使用該列顯示的值，例如 `corvo-1a2b3c4d5e6f7a8b`。選擇 **Copy the account name** 即可複製。Corvo 產生的帳戶 ID 只供這個工作區使用，因此即使專案先前已連接過 Corvo，也請依步驟操作。電子郵件地址格式如下：
 
 ```text
-corvo-agent@YOUR_PROJECT_ID.iam.gserviceaccount.com
+corvo-1a2b3c4d5e6f7a8b@YOUR_PROJECT_ID.iam.gserviceaccount.com
 ```
 
-若帳戶已存在，確認地址一致即可。不要建立或下載金鑰。
+不要建立或下載金鑰。在改用各工作區專屬帳戶之前連接的工作區，可能仍使用 `corvo-agent`。若先前的設定留下名為 `corvo-agent` 的帳戶，步驟 5 通過後就不再使用，可以刪除。
 
-<Frame caption="帳戶 ID 必須是 corvo-agent；Corvo 會在地址中帶入你的專案。">
+<Frame caption="此步驟的舊版畫面，當時使用共用的 corvo-agent 帳戶。請使用設定頁顯示的帳戶 ID。">
   ![建立服務帳戶步驟，顯示帳戶 ID、地址與建立連結](/assets/screenshots/gcp-service-account.webp)
 </Frame>
 
-## 步驟 3：授予讀取角色
+## 步驟 3：授予角色
 
-從 Corvo 開啟專案 IAM 頁面。選擇 **Grant access**，將 `corvo-agent` 的地址填入新主體，加入設定頁列出的所有角色。Cloud Logging Viewer 一定要授予。儲存專案 IAM 設定。
+從 Corvo 開啟專案 IAM 頁面。選擇 **Grant access**，將 Corvo 服務帳戶的地址填入新主體，加入該列列出的所有角色。Logs Viewer 一定要授予。儲存專案 IAM 設定。
 
 ## 步驟 4：允許模擬身分
 
-在 Google Cloud 的 **Service Accounts** 開啟 `corvo-agent`，進入 **Principals with access**，選擇 **Grant access**。將設定頁顯示的 **Corvo 執行服務帳戶**地址填入新主體，授予 `roles/iam.serviceAccountTokenCreator`，然後儲存。
+選擇 **Copy Corvo's service account**，複製 Corvo 的執行帳戶。在 Google Cloud 的 **Service accounts** 開啟步驟 2 的 Corvo 服務帳戶，進入 **Principals with access**，選擇 **Grant access**，加入 Corvo 的執行帳戶。授予 `roles/iam.serviceAccountTokenCreator`，然後儲存。
 
-這項授權要設在 `corvo-agent` 服務帳戶上。**Permissions** 分頁管理的是 `corvo-agent` 本身可存取的資源，不是這項授權的位置。Corvo 執行身分是被授權者，`corvo-agent` 是被模擬的帳戶。
+這項授權要設在步驟 2 的服務帳戶上。**Permissions** 分頁管理的是該帳戶本身可存取的資源，不是這項授權的位置。Corvo 的執行帳戶是被授權者，步驟 2 的帳戶是被模擬的帳戶。
 
 <Frame caption="第三步授予資料讀取權；第四步讓 Corvo 使用該服務帳戶。">
   ![專案讀取角色與服務帳戶模擬身分分別授予不同主體](/assets/diagrams/gcp-iam-zh.svg)
 </Frame>
 
-## 步驟 5：驗證存取權
+## 步驟 5：檢查設定
 
-檢查專案、API、角色與模擬身分授權，選擇 **Bind & Verify**。Corvo 會檢查模擬身分、Cloud Logging，以及你選擇的其他服務。失敗項目會連回相關設定步驟。新啟用的 API 與 IAM 授權可能需要時間生效；請等待頁面顯示的重試結束再重新驗證。
+選擇 **Check setup**。使用 Console 方式時，四列都勾選後才能選擇。Corvo 會檢查模擬身分、Cloud Logging，以及你選擇的其他服務。失敗項目會指出要修正的步驟，修正後選擇 **Check again**。新啟用的 API 與 IAM 授權可能需要時間生效；Corvo 會自動重試，並顯示 **Applying changes; check N of M.**
 
-**確認**：每項檢查都顯示 **VERIFIED**，專案顯示 **CONNECTED**。
+**確認**：每項檢查都顯示 **Verified**，頁面會進入步驟 6，並顯示 **Connected to** 你的專案。
+
+**Save project, verify later** 會略過檢查並離開設定頁。
 
 ## 步驟 6：選擇來源並連接串流
 
-選擇最低嚴重程度 **WARNING**、**ERROR** 或 **CRITICAL**，再至少選一個來源：
+至少選一個來源：
 
 - **Cloud Run**：全部服務或指定服務。
 - **GKE**：全部叢集、指定叢集、命名空間或容器。
 - **Compute Engine**：全部執行個體或指定執行個體。
 
-一開始不會預選來源。選取上層項目也會包含日後在其下新增的資源。GKE 和 Compute Engine 建議清單來自最近七天有寫入的日誌；列出這些來源需要 Cloud Monitoring Viewer 權限。找不到資源時，選擇 **Can't find it? Add by name**，輸入確切識別值。來源選擇器也支援搜尋、重新整理及顯示系統命名空間。
+一開始不會預選來源。選取上層項目也會包含日後在其下新增的資源。GKE 和 Compute Engine 建議清單來自最近七天有寫入的日誌；列出這些來源需要 Cloud Monitoring Viewer 權限。找不到資源時，選擇 **Can't find it? Add by name**，輸入確切識別值；Compute Engine 須使用數字形式的執行個體 ID。來源選擇器也支援搜尋、重新整理及顯示系統命名空間。
 
-<Frame caption="圖為 Edit sources 中的來源選擇器。初次設定使用相同選項，最後按 Connect。">
+接著在 **Severity** 選擇 **WARNING and above**、**ERROR and above** 或 **CRITICAL and above**。
+
+<Frame caption="來源選擇器的舊版畫面，其中的 Console 操作方式與篩選條件已不再提供；來源選項相同。">
   ![來源選擇器，顯示 Cloud Run、GKE、Compute Engine 與產生的篩選條件](/assets/screenshots/gcp-sources.png)
 </Frame>
 
-使用 **Manual · Console** 時，在 **Log Router** 建立名為 `corvo-alert-sink` 的日誌接收器。將目的地設為 **Cloud Pub/Sub topic**，貼上 Corvo 產生的 Topic 和 **Inclusion filter**。使用 **Script · gcloud** 時，在已登入的 Cloud Shell 或終端機執行頁面產生的指令。請以 Corvo 當下顯示的篩選條件為準；例如選取所有 Cloud Run 服務且最低嚴重程度為 ERROR 時，條件是：
+Corvo 會依你的選擇產生 Cloud Shell 指令。請以專案管理員身分在 Cloud Shell 執行。指令會建立 `corvo-alert-sink` 日誌接收器（若已存在則更新），目的地是 Corvo 的 Pub/Sub，篩選條件對應你選擇的來源。例如選取所有 Cloud Run 服務且最低嚴重程度為 ERROR 時，篩選條件類似：
 
 ```text
-severity>=ERROR AND resource.type="cloud_run_revision"
+severity>=ERROR AND (resource.type="cloud_run_revision" OR logName="projects/YOUR_PROJECT_ID/logs/corvo-test")
 ```
 
-同時選取 Cloud Run、GKE 或 Compute Engine 時，條件會更長。回到 Corvo 選擇 **Connect**。系統會檢查日誌接收器、目的地、實際篩選條件、發佈權限與接收管線。通過後選擇 **Finish**。
+`corvo-test` 條件讓 Corvo 的測試錯誤能夠通過。同時選取 Cloud Run、GKE 或 Compute Engine 時，條件會更長。回到 Corvo 選擇 **Check streaming**。系統會檢查日誌接收器、目的地、實際篩選條件、發布權限，以及測試傳送。
 
-**確認**：告警串流顯示 **STREAMING**，且 **Active filter** 符合所選來源與嚴重程度。選擇 **Skip for now** 只會保留讀取權，不會開始自動傳送日誌。
+**確認**：畫面出現 **Send a test error** 卡片，內含 `gcloud logging write` 指令。執行該指令傳送測試錯誤。在 Google Cloud 頁面，**Alert streaming** 顯示 **On**，且 **Services Corvo watches** 與 **Severity** 符合你的選擇。選擇 **Finish without streaming** 只會保留讀取權，不會開始自動傳送日誌。
 
 ## 變更或停止串流
 
-選擇 **Edit sources** 可修改嚴重程度與監控來源。在 Log Router 更新接收器篩選條件，或執行 Corvo 更新後的指令，再選擇 **Update streaming** 驗證實際設定。**Stop streaming** 會移除日誌接收器發布至 Corvo Topic 的權限；接收器仍保留在你的專案中，`corvo-agent` 的讀取角色也不變。**Reconfigure access** 可重新設定讀取權。
+在 Google Cloud 頁面選擇 **Change sources**，可修改嚴重程度與監控來源。執行更新後的指令，再選擇 **Check streaming**。在此之前，頁面會顯示 **The new sources apply once their command runs.**
+
+在 **Stop alert streaming** 下選擇 **Stop streaming**，會移除日誌接收器發布至 Corvo Topic 的權限。接收器仍保留在你的專案中，服務帳戶的角色也不變；選擇 **Resume streaming** 可重新開啟串流。**Disconnect Google Cloud** 會讓 Corvo 停止讀取該專案。日誌接收器與服務帳戶仍保留在你的專案中；請複製對話框中顯示的指令，移除授予 Corvo 的 Token Creator 權限。
 
 ## 疑難排解
 
 - **API 檢查失敗**：確認 Corvo 列出的 API 都在指定專案啟用，包括 IAM Service Account Credentials。
-- **讀取角色檢查失敗**：在專案 IAM 核對 `corvo-agent` 地址，以及失敗項目指定的角色。
-- **Token Creator 檢查失敗**：在 `corvo-agent` → **Principals with access**，確認 Corvo 執行身分具有 `roles/iam.serviceAccountTokenCreator`。
-- **無法連接日誌接收器**：確認 `corvo-alert-sink` 已啟用，目的地及 Inclusion filter 與 Corvo 顯示的值完全相同，再選擇 **Retry**。
-- **沒有收到調查**：確認狀態為 **STREAMING**，檢查 **Active filter**，並確認所選來源有寫入達到最低嚴重程度的日誌。只有 **CONNECTED** 讀取權不會自動傳送日誌。
+- **讀取角色檢查失敗**：在專案 IAM 核對 Corvo 服務帳戶的確切地址，以及失敗項目指定的角色。
+- **Token Creator 檢查失敗**：在該服務帳戶 → **Principals with access**，確認 Corvo 的執行帳戶具有 `roles/iam.serviceAccountTokenCreator`。
+- **專案已由其他 Corvo 工作區讀取**：一個專案同一時間只能連接一個 Corvo 工作區。
+- **日誌接收器檢查失敗**：確認 `corvo-alert-sink` 存在、已啟用，且傳送至 Corvo。若篩選條件與 Corvo 中選擇的服務不符，請重新執行指令，再選擇 **Check again**。
+- **沒有收到調查**：確認 **Alert streaming** 為 **On**，檢查 **Services Corvo watches**，並確認所選來源有寫入達到最低嚴重程度的日誌。只有讀取權不會自動傳送日誌。

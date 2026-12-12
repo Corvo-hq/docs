@@ -1,0 +1,40 @@
+---
+title: "Other alert sources"
+description: "Send alerts from Grafana, AWS CloudWatch, Azure Monitor, or any webhook."
+---
+
+Besides [Google Cloud](/integrations/google-cloud), Corvo can start investigations from Grafana, AWS CloudWatch, Azure Monitor, and any tool that can send a webhook. An admin connects each one from **Connectors → Alert sources**. A workspace can hold up to 10 of these connections.
+
+Each connection gives you a URL and secret once, when it is created. Copy them before closing the dialog. To change a secret later, select **Rotate secret**, give the new value to the sender, then select **Retire old secret**. Disconnecting a source keeps its past alerts and investigations.
+
+## Grafana
+
+1. Select **Connect** on **Grafana**. Enter a **Name**, your Grafana **URL**, the **Org ID** (usually `1`), and a **Service account token** for a service account with the Viewer role.
+2. Copy the **Webhook URL** and **Webhook secret**.
+3. In Grafana Alerting, add a contact point with the webhook integration and the Webhook URL. In Grafana 12 or later, set the HMAC signature secret to the webhook secret and the timestamp header to `X-Grafana-Alerting-Timestamp`. In older versions, add an `X-Corvo-Secret` header with the secret. Keep the default payload.
+4. Send a test from the contact point, then route the alerts you want investigated to it in your notification policies.
+
+During an investigation, Corvo can read Grafana's Prometheus, Loki, and Tempo data sources, dashboards, and alert rules with the token. Use **Replace token** to change the token without changing the webhook URL or secret.
+
+## AWS CloudWatch
+
+1. Select **Connect** on **AWS**, enter a **Name**, and copy the **Subscription endpoint**.
+2. In the region of your alarms, create a standard SNS topic and subscribe the endpoint with the HTTPS protocol. Leave raw message delivery off. Corvo confirms the subscription automatically.
+3. Add the topic as the notification for the ALARM and OK states of each alarm.
+
+Each connection accepts one AWS account. Corvo reads the alarm in the alert; it does not query AWS.
+
+## Azure Monitor
+
+1. Select **Connect** on **Azure**, enter a **Name**, and copy the **Webhook URL**.
+2. In the action group your alert rules use, add a webhook action with the URL and turn on the common alert schema.
+3. Add the action group to each alert rule that should reach Corvo. Use the action group's test to send a sample alert.
+
+Corvo reads the alert's rule, severity, and target resources; it does not query Azure. To change the URL, select **Rotate URL**, update the action group, then select **Retire old URL**.
+
+## Webhook
+
+1. Select **Connect** on **Webhook**, enter a **Name**, and copy the **Webhook URL** and **Webhook secret**.
+2. From your tool, send each alert as a JSON `POST` to the Webhook URL with the header `Authorization: Bearer <secret>`.
+
+Only `title` is required. Optional fields include `status` (`firing` or `resolved`), `dedup_key`, `group`, `description`, `severity`, `service`, `started_at`, `links`, and `details`. Send `"test": true` to try the connection. The connector page shows the full format with examples. Corvo works from the alert's content and your other connected sources.

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="555" viewBox="0 0 1000 555" role="img" aria-labelledby="title desc">
-<title id="title">Discord 對話方式</title><desc id="desc">在頻道提及 Corvo 可開始一般對話；回覆告警會建立調查討論串。</desc>
+<title id="title">Discord 對話方式</title><desc id="desc">在頻道提及 Corvo 可開始一般對話；每則告警都有自己的調查討論串。</desc>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#315fbd" stroke-width="1.7"/></marker></defs>
 <rect width="1000" height="555" fill="#ffffff"/>
 <g font-family="Inter, Noto Sans CJK TC, Arial, sans-serif">
@@ -15,12 +15,12 @@
 <path d="M40 259L960 259" stroke="#dadce0" fill="none"/>
 <text x="40" y="307" font-size="21" fill="#202124" font-weight="600" text-anchor="start">追問某筆告警</text>
 <rect x="40" y="332" width="416" height="86" rx="6" fill="#fafafa" stroke="#dadce0"/>
-<text x="60" y="368" font-size="19" fill="#202124" font-weight="600" text-anchor="start">指定告警頻道中的通知</text>
-<text x="60" y="398" font-size="17" fill="#62656b" font-weight="400" text-anchor="start">使用 Discord 的「回覆」</text>
+<text x="60" y="368" font-size="19" fill="#202124" font-weight="600" text-anchor="start">已連接告警頻道中的通知</text>
+<text x="60" y="398" font-size="17" fill="#62656b" font-weight="400" text-anchor="start">開啟告警的討論串</text>
 <path d="M456 376H545V481H582" fill="none" stroke="#315fbd" stroke-width="2" marker-end="url(#arrow)"/>
 <rect x="604" y="340" width="356" height="170" rx="0" fill="#f0f4fc" stroke="none"/>
 <text x="626" y="377" font-size="22" fill="#202124" font-weight="600" text-anchor="start">調查討論串</text>
-<text x="626" y="415" font-size="18" fill="#202124" font-weight="400" text-anchor="start">首次回覆建立討論串</text>
+<text x="626" y="415" font-size="18" fill="#202124" font-weight="400" text-anchor="start">告警發出時即建立討論串</text>
 <text x="626" y="449" font-size="17" fill="#202124" font-weight="400" text-anchor="start">後續在串內回覆，不需再 @提及</text>
 <text x="626" y="483" font-size="17" fill="#62656b" font-weight="400" text-anchor="start">沿用這項調查的脈絡</text>
 <text x="40" y="540" font-size="17" fill="#62656b" font-weight="400" text-anchor="start">在要控制的對話中使用 /stop 或 /steer。</text>

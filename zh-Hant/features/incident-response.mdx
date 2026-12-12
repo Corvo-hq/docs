@@ -3,33 +3,49 @@ title: "調查"
 description: "在同一項調查中追蹤相關告警、分析結果與修正提案。"
 ---
 
-從工作區側欄開啟 **Investigations**。每列是一項調查，可能包含多筆原因相同的告警。**Active** 顯示執行中的調查，**Needs attention** 顯示執行失敗的調查，**Done** 顯示已完成的調查；**All** 顯示全部狀態。Corvo 收集新告警、等待調查時段結束時，頁面可能顯示 **Collecting**。
+從工作區側欄開啟 **Investigations**。每列是一項調查，可能包含多筆原因相同的告警。**Open** 顯示尚未關閉的調查，**All** 顯示所有調查。可依 **Service**、**Status** 或 **Time** 篩選，也可用標題或告警 ID 搜尋。Corvo 收集新告警、等待調查時段結束時，頁面可能顯示 **Incoming**。
 
-<Frame caption="每列是一項調查；告警數量代表這項調查包含的發生次數。">
+<Frame caption="每列是一項調查。這是較早版本的列表，分頁與現在不同；目前的列表使用 Open 與 All。">
   ![Investigations 列表，顯示狀態篩選與告警數量](/assets/screenshots/investigations.png)
 </Frame>
 
 ## 閱讀調查內容
 
-選擇一列，開啟對話與詳細資料欄。詳細資料欄包含：
+選擇一列，開啟調查的對話。頁首會顯示這項調查包含的告警數量、相關 PR，以及 Cloud Logging 連結。選擇 **Details** 開啟詳細資料欄，內容包含：
 
-- **Alerts**：依錯誤分組的告警，以及各筆原始日誌。
-- **Pull requests**：這項調查已記錄的 PR；若沒有 PR，會顯示空狀態。
-- **Agent summary**：Agent 最近一次的處理摘要。
-- **Links**：對應日誌的 Cloud Logging 查詢連結。
+- **Corvo's notes**：Corvo 對這個問題目前掌握的資訊。
+- **Outcome**：最近一次執行的結束方式。
+- **Errors**：告警背後的不同錯誤訊息及其次數。
+- **Runs**：每次觸發，以及 Corvo 對其採取的處理。
+- **Links**：對應日誌的 Cloud Logging 查詢連結，以及相關 PR 或 GitHub issue。
 
-<Frame caption="展開 Alerts 可查看每筆紀錄。範例保留了七次發生紀錄；服務網址已遮蔽。">
+<Frame caption="較早版本的詳細資料欄，當時會列出每筆告警紀錄。服務網址已遮蔽。">
   <img src="/assets/screenshots/investigation-alerts.webp" alt="調查詳細資料，顯示七筆告警、沒有 PR，以及 Cloud Logging 連結" width="380" />
 </Frame>
 
-對話會顯示調查過程與結果。若工作區顯示訊息輸入欄，你可以在這裡追問，後續對話會沿用同一項調查。新告警在完成分派前，可能暫時沒有可用的對話。
+對話會顯示調查過程與結果。若頁面上有 **Message Corvo**，你可以在這裡追問，後續對話會沿用同一項調查。告警會先完成分派，對話才會出現；因此新收集的告警在調查開始前，會暫時顯示為 **Incoming alert**。
 
-**Done** 只代表最近一次處理已結束，不代表服務已修好。調查可能產生報告、PR，也可能失敗。請閱讀結果並審查 PR，再決定是否部署。
+**Done** 代表最近一次執行已得出答案，不代表服務已修好。執行也可能以修正提案、沒有答案或失敗結束。請閱讀結果並審查 PR，再決定是否部署。
 
-調查頁面上線前的舊告警可能列在另一個歷史區塊。你仍可查看過去的對話；新的追問請在目前的調查中進行。
+調查功能上線前的舊告警不再另外列出。從舊連結開啟時，會顯示唯讀頁面與過去的對話。
+
+## 關閉或靜音調查
+
+Editor 或 Admin 可使用 **More actions** 選單：
+
+- **Close investigation**：告警與對話紀錄都會保留。該服務的下一筆告警會開啟新的調查，並沿用 Corvo's notes。
+- **Mute as expected**：在 1、7 或 30 天內，告警仍會送達並計入次數，但 Corvo 不會針對這些告警執行。
+
+Corvo 也會自動關閉沒有動靜的調查。Editor 或 Admin 可在 **Settings → General → Auto-close investigations** 選擇 **Off**，或設定無活動 3、7、14 或 30 天後關閉；預設為 7 天。有修正提案的調查不會自動關閉。
+
+## 使用 Inbox
+
+**Inbox** 列出需要人員處理的調查，例如待審查的修正提案或執行失敗的調查，也會列出執行中的工作與今天的每日報告。Editor 或 Admin 可選擇 **Clear**，在狀況改變前隱藏項目，或選擇 **Snooze** 暫緩處理。這些標記由整個工作區共用。
+
+若要接收新告警與每日報告的瀏覽器通知，請在每台裝置上開啟 **Settings → General → Notifications**。
 
 ## 準備程式碼存取
 
-連接 GitHub，並在 [Agent environment](/zh-Hant/integrations/github) 準備 Corvo 需要的儲存庫。Corvo 可根據調查證據找出對應儲存庫，不需要舊版的 Cloud Run 服務與儲存庫綁定。建立分支、推送及開啟草稿 PR 的能力，另受 [Permissions](/zh-Hant/how-corvo-works/agent-permissions) 控制。
+連接 GitHub，並選擇 [Corvo 使用的儲存庫](/zh-Hant/integrations/github)。Corvo 可根據調查證據找出對應儲存庫，不需要舊版的 Cloud Run 服務與儲存庫綁定。建立分支、推送及開啟草稿 PR 的能力，另受 [Permissions](/zh-Hant/how-corvo-works/agent-permissions) 控制。
 
 告警如何進入調查、重複錯誤如何處理，請參閱[調查流程](/zh-Hant/how-corvo-works/investigation-pipeline)與[重複告警](/zh-Hant/how-corvo-works/deduplication)。

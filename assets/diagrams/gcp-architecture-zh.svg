@@ -22,8 +22,8 @@
 <text x="848" y="340" font-size="18" fill="#202124" font-weight="600" text-anchor="start">開始調查</text>
 <path d="M64 427L960 427" stroke="#dadce0" fill="none"/>
 <text x="64" y="466" font-size="17" fill="#315fbd" font-weight="600" text-anchor="start">調查時的讀取權</text>
-<text x="64" y="511" font-size="21" fill="#202124" font-weight="600" text-anchor="start">corvo-agent</text>
-<text x="64" y="544" font-size="17" fill="#62656b" font-weight="400" text-anchor="start">你授予的讀取角色</text>
+<text x="64" y="511" font-size="21" fill="#202124" font-weight="600" text-anchor="start">corvo-…</text>
+<text x="64" y="544" font-size="17" fill="#62656b" font-weight="400" text-anchor="start">你授予的角色</text>
 <path d="M768 512H367" fill="none" stroke="#315fbd" stroke-width="2" marker-end="url(#arrow)"/>
 <text x="404" y="497" font-size="17" fill="#315fbd" font-weight="400" text-anchor="start">模擬身分</text>
 <text x="788" y="511" font-size="19" fill="#202124" font-weight="600" text-anchor="start">Corvo 執行身分</text>

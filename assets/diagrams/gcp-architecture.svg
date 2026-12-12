@@ -22,8 +22,8 @@
 <text x="848" y="340" font-size="18" fill="#202124" font-weight="600" text-anchor="start">Investigate</text>
 <path d="M64 427L960 427" stroke="#dadce0" fill="none"/>
 <text x="64" y="466" font-size="17" fill="#315fbd" font-weight="600" text-anchor="start">Read access during an investigation</text>
-<text x="64" y="511" font-size="21" fill="#202124" font-weight="600" text-anchor="start">corvo-agent</text>
-<text x="64" y="544" font-size="17" fill="#62656b" font-weight="400" text-anchor="start">Read roles you granted</text>
+<text x="64" y="511" font-size="21" fill="#202124" font-weight="600" text-anchor="start">corvo-…</text>
+<text x="64" y="544" font-size="17" fill="#62656b" font-weight="400" text-anchor="start">Roles you granted</text>
 <path d="M768 512H367" fill="none" stroke="#315fbd" stroke-width="2" marker-end="url(#arrow)"/>
 <text x="404" y="497" font-size="17" fill="#315fbd" font-weight="400" text-anchor="start">Impersonate</text>
 <text x="788" y="511" font-size="19" fill="#202124" font-weight="600" text-anchor="start">Corvo runtime</text>

@@ -1,22 +1,22 @@
 ---
 title: "Memory"
-description: "Keep approved facts available to chats and investigations."
+description: "Keep facts available to chats and investigations."
 ---
 
-Open **Memory** in the workspace sidebar to manage standing facts, such as where a service's code lives or a known operational constraint. Active facts are available to the agent in chats and alert investigations, and to the alert orchestrator.
+Open **Agent → Memory** to manage standing facts, such as where a service's code lives or a known operational constraint. Facts are available to the agent in chats and alert investigations, and to the alert orchestrator.
 
 ## Add or review a fact
 
-An editor or admin can type a fact and select **Add fact**. The agent can also propose facts while working. By default, agent proposals wait under **Review agent proposals** until an editor or admin approves or rejects them. Pending facts do not affect future runs.
+An editor or admin can select **Add fact** and enter its **Name**, **Type**, **Description**, and **Fact**. The name cannot be changed later. The agent can also add, edit, or delete facts while working; these changes take effect immediately.
 
-<Frame caption="With automatic approval off, proposals wait for Approve or Reject. The example fact is hidden.">
+<Frame caption="An earlier version of Memory, which held agent changes for approval. Changes now take effect directly.">
   ![Memory controls with automatic approval off, a pending proposal, and Approve and Reject actions](/assets/screenshots/memory-review.webp)
 </Frame>
 
-Editors and admins can edit or remove active facts. When the agent proposes a replacement or removal, the existing fact remains active until its proposal is approved. Review each proposal against your own evidence before approving it.
+Editors and admins can edit or remove facts. **Show history** on a fact lists its earlier versions, including changes made by the agent, so you can restore one. Review facts the agent wrote against your own evidence.
 
-## Automatic approval
+## Tidy-ups
 
-An admin can turn on **Approve agent proposals automatically**. With it enabled, agent additions, edits, and removals take effect immediately, including changes to facts written by members. Alerts, logs, and pages can contain text supplied by other people, so use this setting only when that behavior fits your workflow.
+Corvo also tidies memory on its own: it can rewrite, merge, shorten, or delete facts, for example when memory is nearly full. Each tidy-up appears with its before and after. An editor or admin can select **Undo tidy-up** to reverse it. Alerts, logs, and pages can contain text supplied by other people, so check what the agent adds or changes.
 
-Keep each fact short and specific. Put enduring information here; use [Custom instructions](/features/agent-settings) for directions about how the agent should work.
+Keep each fact short and specific. Put enduring information here; use [Instructions](/features/agent-settings) for directions about how the agent should work.

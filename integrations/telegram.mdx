@@ -1,67 +1,60 @@
 ---
 title: "Telegram"
-description: "Connect the Agent bot for conversations and the Notify bot for investigation alerts."
+description: "Connect the Alerts bot for investigation alerts and the Chat bot for conversations."
 ---
 
-Telegram uses two bots. The Agent bot answers questions and carries out tasks. The Notify bot sends investigation updates. Corvo calls them **chat bot** and **alerts bot** in the interface.
+Telegram uses two bots. The **Alerts bot** sends investigation alerts and daily reports. The **Chat bot** answers questions and carries out tasks.
 
 | Bot | What it does | Where you use it |
 | --- | --- | --- |
-| Agent bot (chat bot) | Reads your request, runs the agent, and replies. | A bound DM or group. In a group, mention this bot or reply to its message. |
-| Notify bot (alerts bot) | Posts investigation alerts and progress. A reply to a tracked alert returns its Corvo web link. | Its own bound DM or group. It does not run an agent task from your reply. |
+| Alerts bot | Posts investigation alerts, progress, and daily reports. A reply to a tracked alert returns its Corvo web link. | Its own connected DM or group. It does not run an agent task from your reply. |
+| Chat bot | Reads your request, runs the agent, and replies. | A connected DM or group. In a group, mention this bot or reply to its message. |
 
 <Frame caption="The two connections serve different actions.">
-  ![Telegram routes questions to the Agent bot and investigation notifications to the Notify bot](/assets/diagrams/telegram-bots.svg)
+  ![Telegram routes questions to the Chat bot and investigation notifications to the Alerts bot](/assets/diagrams/telegram-bots.svg)
 </Frame>
 
-An admin connects the bots from **Integrations → Telegram bot**. Each workspace has one Agent bot destination and a separate Notify bot destination. They can use the same group or different destinations.
+An admin connects the bots from **Connectors**: select **Telegram** under **Notifications and chat**. Each workspace has one Alerts bot destination and a separate Chat bot destination. They can use the same group or different destinations, and you can connect them in either order.
 
-## 1. Connect the Agent bot
+## Connect a bot
 
-<Frame caption="Choose DM or Group for conversations with the Agent bot.">
+The Telegram page lists **Alerts** and **Chat**, each with its own **Connect** button. Select **Connect** for the bot you want, then choose **Direct message** or **Group**.
+
+<Frame caption="An earlier version of the Telegram connector, before the Alerts and Chat connections were listed separately.">
   ![Telegram integration before binding, with DM and Group buttons](/assets/screenshots/telegram-start.webp)
 </Frame>
 
 For a direct message:
 
-1. Select **DM**. The dialog opens with **Direct message** selected.
-2. Select **Open DM in Telegram**, or scan the QR code.
-3. Select **Start** in Telegram to send the binding token to the Agent bot.
-4. Return to Corvo. The card should show **DM CONNECTED**.
+1. Select **Direct message**.
+2. Select **Open Telegram**, or scan the QR code.
+3. Select **Start** in Telegram. If that does not work, copy the `/start` command shown by Corvo and send it to the bot.
+4. Return to Corvo. The dialog closes when the connection appears, and the row shows the DM.
 
 For a group:
 
-1. Select **Group**, then **Add bot to group** in the dialog.
+1. Select **Group**, then **Add to group** in the dialog.
 2. Choose the group in Telegram and complete the add-bot flow. If the bot is already there, copy the `/bind@…` command shown by Corvo and send it in that group.
-3. Wait for the bot's confirmation. Return to Corvo and check for **GROUP CONNECTED**.
+3. Wait for the bot's confirmation. Return to Corvo and check that the row shows the group.
 
-The link and binding command expire after three minutes. Reopen the dialog if the token expires or has already been used.
+The code expires after three minutes. If it expires, select **Get a new code**.
 
-## 2. Connect the Notify bot
-
-After the Agent bot is connected, the card offers **Connect alerts bot**.
-
-<Frame caption="GROUP CONNECTED refers to the Agent bot. Connect alerts bot starts the second connection.">
-  ![Telegram card with the Agent bot connected and Connect alerts bot available](/assets/screenshots/telegram-chat-connected.webp)
-</Frame>
-
-1. Select **Connect alerts bot**.
-2. Choose **Direct message** or **Group chat** for investigation notifications.
-3. In a DM, select **Open alerts bot in Telegram**, then **Start**. For a group, select **Add alerts bot to group**, or use the Notify bot's own binding command from this dialog.
-4. Return to Corvo and check for **ALERTS BOT** (DM) or **ALERTS GROUP** (group), alongside the Agent bot's connection status.
-
-<Frame caption="The Notify bot has its own link and binding command. The QR code and token are hidden in this example.">
+<Frame caption="An earlier version of the connect dialog for the Alerts bot. The QR code and token are hidden in this example.">
   <img src="/assets/screenshots/telegram-notify-dialog.webp" alt="Connect alerts bot dialog with Direct message and Group chat choices" width="480" />
 </Frame>
 
-<Frame caption="Both bots are connected: GROUP CONNECTED for conversations, ALERTS GROUP for notifications.">
+<Frame caption="An earlier version of the connector with only the Chat bot connected in a group.">
+  ![Telegram card with the Agent bot connected and Connect alerts bot available](/assets/screenshots/telegram-chat-connected.webp)
+</Frame>
+
+<Frame caption="An earlier version of the connector with both bots connected in a group.">
   ![Telegram integration showing both Group connected and Alerts group](/assets/screenshots/telegram-connected.webp)
 </Frame>
 
 ## Check where alerts will arrive
 
-A bound Discord channel takes priority for investigation alerts. Otherwise, Corvo uses the Telegram Notify bot destination; if that is not connected, it falls back to the Agent bot destination. Alerts are sent to the selected destination rather than broadcast to every integration.
+Alerts and the daily report go to each connected chat: the Telegram Alerts bot destination, a connected Discord channel, and a connected Slack channel. Only the Alerts bot sends them in Telegram; if only the Chat bot is connected, Telegram receives no alerts.
 
-If notifications are missing, check this priority and both Telegram status badges. To change the Telegram setup, select **Disconnect**, reconnect the Agent bot, then reconnect the Notify bot. Disconnect clears both Telegram connections.
+If notifications are missing, check that the Alerts bot is connected and review **Last delivery**. Select **Send test** to send a test message. To change a destination, select **Disconnect group** or **Disconnect chat** on that row, then connect it again. Each bot is disconnected separately.
 
 See [Telegram conversations](/features/telegram) for mentions, replies, and commands.

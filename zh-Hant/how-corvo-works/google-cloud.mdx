@@ -15,6 +15,6 @@ Inclusion filter 決定哪些日誌會離開專案。在來源選擇器選取上
 
 ## 調查讀取權
 
-`corvo-agent` 服務帳戶位於你的專案中，具有設定時所選的讀取角色。Corvo 的執行身分在該帳戶上取得 **Service Account Token Creator** 授權後，可取得短期 Token 讀取調查證據，不需要下載服務帳戶金鑰。
+Corvo 服務帳戶位於你的專案中，具有設定時所選的角色。設定頁會顯示它的 ID，這個 ID 為你的工作區專屬；較早連接的工作區可能使用 `corvo-agent`。除了 Cloud Trace User 也能編輯追蹤範圍與報告之外，其餘角色都是唯讀。Corvo 的執行身分在該帳戶上取得 **Service Account Token Creator** 授權後，可取得短期 Token 讀取調查證據，不需要下載服務帳戶金鑰。
 
-接收器 Writer 的發布權限與 `corvo-agent` 的讀取角色彼此獨立。停止串流會移除 Writer 發布至 Corvo 目的地的權限，不會刪除接收器或讀取角色。詳細操作請參閱 [Google Cloud 設定](/zh-Hant/integrations/google-cloud)。
+接收器 Writer 的發布權限與服務帳戶的角色彼此獨立。停止串流會移除 Writer 發布至 Corvo 目的地的權限，不會刪除接收器或該帳戶的角色。詳細操作請參閱 [Google Cloud 設定](/zh-Hant/integrations/google-cloud)。
