@@ -80,7 +80,7 @@ corvo-1a2b3c4d5e6f7a8b@YOUR_PROJECT_ID.iam.gserviceaccount.com
 - **GKE**：全部叢集、指定叢集、命名空間或容器。
 - **Compute Engine**：全部執行個體或指定執行個體。
 
-一開始不會預選來源。選取上層項目也會包含日後在其下新增的資源。GKE 和 Compute Engine 建議清單來自最近七天有寫入的日誌；列出這些來源需要 Cloud Monitoring Viewer 權限。找不到資源時，選擇 **Can't find it? Add by name**，輸入確切識別值；Compute Engine 須使用數字形式的執行個體 ID。來源選擇器也支援搜尋、重新整理及顯示系統命名空間。
+一開始不會預選來源。選取上層項目也會包含日後在其下新增的資源。GKE 和 Compute Engine 建議清單來自最近七天有寫入的日誌；列出這些來源需要 Monitoring Viewer 權限。找不到資源時，選擇 **Can't find it? Add by name**，輸入確切識別值；Compute Engine 須使用數字形式的執行個體 ID。來源選擇器也支援搜尋、重新整理及顯示系統命名空間。
 
 接著在 **Severity** 選擇 **WARNING and above**、**ERROR and above** 或 **CRITICAL and above**。
 
@@ -102,7 +102,7 @@ severity>=ERROR AND (resource.type="cloud_run_revision" OR logName="projects/YOU
 
 在 Google Cloud 頁面選擇 **Change sources**，可修改嚴重程度與監控來源。執行更新後的指令，再選擇 **Check streaming**。在此之前，頁面會顯示 **The new sources apply once their command runs.**
 
-在 **Stop alert streaming** 下選擇 **Stop streaming**，會移除日誌接收器發布至 Corvo Topic 的權限。接收器仍保留在你的專案中，服務帳戶的角色也不變；選擇 **Resume streaming** 可重新開啟串流。**Disconnect Google Cloud** 會讓 Corvo 停止讀取該專案。日誌接收器與服務帳戶仍保留在你的專案中；請複製對話框中顯示的指令，移除授予 Corvo 的 Token Creator 權限。
+在 **Stop alert streaming** 下選擇 **Stop streaming**，會移除日誌接收器發布至 Corvo Topic 的權限。接收器仍保留在你的專案中，服務帳戶的角色也不變；選擇 **Resume streaming** 可重新開啟串流。**Disconnect Google Cloud** 同樣會移除日誌接收器發布至 Corvo Topic 的權限，日誌不再傳送給 Corvo，Corvo 也會停止讀取該專案。日誌接收器與服務帳戶仍保留在你的專案中；請複製對話框中顯示的指令，移除授予 Corvo 的 Token Creator 權限。
 
 ## 疑難排解
 

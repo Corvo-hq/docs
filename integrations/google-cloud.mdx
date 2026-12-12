@@ -80,7 +80,7 @@ Select at least one source:
 - **GKE:** all clusters, a cluster, a namespace, or individual containers.
 - **Compute Engine:** all instances or specific instances.
 
-Nothing is selected initially. Selecting a parent includes resources created under it later. GKE and Compute Engine suggestions are based on logs from the last seven days and require Cloud Monitoring Viewer access to list. If a resource is missing, select **Can't find it? Add by name** and enter its exact identifier; Compute Engine uses the numeric instance ID. The source picker also lets you search, refresh, and show system namespaces.
+Nothing is selected initially. Selecting a parent includes resources created under it later. GKE and Compute Engine suggestions are based on logs from the last seven days and require Monitoring Viewer access to list. If a resource is missing, select **Can't find it? Add by name** and enter its exact identifier; Compute Engine uses the numeric instance ID. The source picker also lets you search, refresh, and show system namespaces.
 
 Then choose **WARNING and above**, **ERROR and above**, or **CRITICAL and above** under **Severity**.
 
@@ -102,7 +102,7 @@ The `corvo-test` clause lets Corvo's test error through. A mixed Cloud Run, GKE,
 
 On the Google Cloud page, select **Change sources** to change severity or selected workloads. Run the revised command, then select **Check streaming**. Until then, the page says **The new sources apply once their command runs.**
 
-**Stop streaming** under **Stop alert streaming** removes the sink writer's publishing access to Corvo's topic. The sink remains in your project, the service account keeps its roles, and **Resume streaming** turns it back on. **Disconnect Google Cloud** stops Corvo reading the project. The sink and the service account stay in your project; copy the command shown in the dialog to remove Corvo's Token Creator grant.
+**Stop streaming** under **Stop alert streaming** removes the sink writer's publishing access to Corvo's topic. The sink remains in your project, the service account keeps its roles, and **Resume streaming** turns it back on. **Disconnect Google Cloud** also removes the sink writer's publishing access, so logs stop reaching Corvo, and stops Corvo reading the project. The sink and the service account stay in your project; copy the command shown in the dialog to remove Corvo's Token Creator grant.
 
 ## Troubleshooting
 

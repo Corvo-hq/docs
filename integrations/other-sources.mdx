@@ -5,7 +5,7 @@ description: "Send alerts from Grafana, AWS CloudWatch, Azure Monitor, or any we
 
 Besides [Google Cloud](/integrations/google-cloud), Corvo can start investigations from Grafana, AWS CloudWatch, Azure Monitor, and any tool that can send a webhook. An admin connects each one from **Connectors → Alert sources**. A workspace can hold up to 10 of these connections.
 
-Each connection gives you a URL and secret once, when it is created. Copy them before closing the dialog. To change a secret later, select **Rotate secret**, give the new value to the sender, then select **Retire old secret**. Disconnecting a source keeps its past alerts and investigations.
+Each connection shows its URL and secret only once, when it is created: Grafana and Webhook show a **Webhook URL** and **Webhook secret**, AWS a **Subscription endpoint**, and Azure a **Webhook URL**, with the secret included in the endpoint or URL. Copy them before closing the dialog. How to change the secret later depends on the source; see each section below. Disconnecting a source keeps its past alerts and investigations.
 
 ## Grafana
 
@@ -14,7 +14,7 @@ Each connection gives you a URL and secret once, when it is created. Copy them b
 3. In Grafana Alerting, add a contact point with the webhook integration and the Webhook URL. In Grafana 12 or later, set the HMAC signature secret to the webhook secret and the timestamp header to `X-Grafana-Alerting-Timestamp`. In older versions, add an `X-Corvo-Secret` header with the secret. Keep the default payload.
 4. Send a test from the contact point, then route the alerts you want investigated to it in your notification policies.
 
-During an investigation, Corvo can read Grafana's Prometheus, Loki, and Tempo data sources, dashboards, and alert rules with the token. Use **Replace token** to change the token without changing the webhook URL or secret.
+During an investigation, Corvo can read Grafana's Prometheus, Loki, and Tempo data sources, dashboards, and alert rules with the token. Use **Replace token** to change the token without changing the webhook URL or secret. To change the webhook secret, select **Rotate secret**, update the contact point, then select **Retire old secret**.
 
 ## AWS CloudWatch
 
@@ -22,7 +22,7 @@ During an investigation, Corvo can read Grafana's Prometheus, Loki, and Tempo da
 2. In the region of your alarms, create a standard SNS topic and subscribe the endpoint with the HTTPS protocol. Leave raw message delivery off. Corvo confirms the subscription automatically.
 3. Add the topic as the notification for the ALARM and OK states of each alarm.
 
-Each connection accepts one AWS account. Corvo reads the alarm in the alert; it does not query AWS.
+Each connection accepts one AWS account. Corvo reads the alarm in the alert; it does not query AWS. To change the secret, select **Rotate secret** to get a new subscription endpoint, subscribe your topics to it, delete the old subscriptions once the new ones are confirmed, then select **Retire old secret**. When you disconnect, delete the SNS subscriptions in AWS yourself.
 
 ## Azure Monitor
 
@@ -38,3 +38,5 @@ Corvo reads the alert's rule, severity, and target resources; it does not query 
 2. From your tool, send each alert as a JSON `POST` to the Webhook URL with the header `Authorization: Bearer <secret>`.
 
 Only `title` is required. Optional fields include `status` (`firing` or `resolved`), `dedup_key`, `group`, `description`, `severity`, `service`, `started_at`, `links`, and `details`. Send `"test": true` to try the connection. The connector page shows the full format with examples. Corvo works from the alert's content and your other connected sources.
+
+To change the secret, select **Rotate secret**, give the new secret to the sending tool, then select **Retire old secret**.

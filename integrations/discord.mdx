@@ -9,7 +9,7 @@ An admin can connect one Discord alert channel to a workspace. One Discord serve
 
 1. Open **Connectors**, then select **Connect** on **Discord** under **Notifications and chat**.
 2. If the bot is not in your server, select **Invite bot** and complete Discord's authorization flow.
-3. Select **Copy code**. In the channel that should receive investigation alerts, type `/connect` and paste the code. Whoever runs it needs permission to manage that server, so send the code only to someone who can.
+3. Select **Copy code**. In the channel that should receive investigation alerts, type `/connect` and paste the code. Whoever runs it needs permission to manage that server, so send the code only to someone who can. Treat the code like a password: anyone who runs it first in their own server receives this workspace's alerts there. It works once and expires after 10 minutes.
 4. Discord confirms the connection to the person who ran the command. Return to Corvo; the dialog stops waiting once the channel is connected.
 
 <Frame caption="An earlier version of the Discord connector, which used server and channel selectors. The server name is hidden.">
