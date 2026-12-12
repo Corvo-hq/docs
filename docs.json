@@ -76,6 +76,7 @@
               "features/incident-response",
               "features/daily-reports",
               "features/agent-settings",
+              "features/model-keys",
               "features/memory",
               "features/telegram",
               "features/discord"
@@ -146,6 +147,7 @@
               "zh-Hant/features/incident-response",
               "zh-Hant/features/daily-reports",
               "zh-Hant/features/agent-settings",
+              "zh-Hant/features/model-keys",
               "zh-Hant/features/memory",
               "zh-Hant/features/telegram",
               "zh-Hant/features/discord"

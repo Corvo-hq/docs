@@ -1,0 +1,76 @@
+---
+title: "自帶模型金鑰"
+description: "讓 Agent 使用你自己的 Anthropic、OpenAI、Azure OpenAI 或 AWS Bedrock 帳戶中的模型。"
+---
+
+Corvo 預設使用自己的模型。Admin 可以把工作區改為使用你自己供應商帳戶中的模型；之後這個工作區的 Agent 工作都會使用你選的模型，包括調查、對話、每日報告與記憶整理。呼叫會送到你的供應商帳戶，因此適用該帳戶的速率限制與配額。
+
+開啟 **Settings → AI model**。尚未儲存金鑰時，**AI model** 列會顯示 **Runs on Corvo's model**。只有 Admin 可以儲存、更換或移除金鑰；其他成員會看到哪些 Admin 可以修改這個頁面。
+
+## 供應商與模型
+
+| 供應商 | 模型 | 需要填寫 |
+| --- | --- | --- |
+| Anthropic | Claude Sonnet 5.5、Claude Opus 5.5 | API 金鑰 |
+| OpenAI | GPT-5.5、GPT-5.4 | API 金鑰 |
+| Azure OpenAI | GPT-5.5、GPT-5.4 | 端點、部署與 API 金鑰 |
+| AWS Bedrock | Claude Sonnet 5.5、Claude Opus 5.5 | 角色 ARN 與區域 |
+
+只能從上述模型中選擇，無法輸入其他模型名稱。
+
+## 儲存金鑰
+
+1. 開啟 **Settings → AI model**，選擇 **Use your own key**。
+2. 選擇 **Provider**，並填寫該供應商的欄位（見下文）。
+3. 選擇 **Model**。
+4. 選擇 **Save key**；AWS Bedrock 則選擇 **Save role**。
+
+### Anthropic 或 OpenAI
+
+在 **API key** 輸入金鑰。Anthropic 金鑰以 `sk-ant-` 開頭，OpenAI 金鑰以 `sk-` 開頭。OpenAI 金鑰需要有讀取模型的權限。
+
+### Azure OpenAI
+
+- **Endpoint**：資源的網址，例如 `https://acme.openai.azure.com`。網域必須是 `openai.azure.com`、`cognitiveservices.azure.com` 或 `services.ai.azure.com`。
+- **Deployment**：你為部署取的名稱，不是模型名稱。可使用英文字母、數字、點、連字號與底線。
+- **Model in this deployment**：該部署所使用的模型。
+- **API key**：資源金鑰頁面上的金鑰。
+
+### AWS Bedrock
+
+Bedrock 不需要提供 AWS 存取金鑰。Corvo 會擔任你 AWS 帳戶中的角色，並使用專屬於這個工作區的 External ID。
+
+1. 對話框會顯示 **Role to trust**、**External ID**、**Trust policy** 與 **Permissions policy**，每一項都有複製按鈕。
+2. 把信任政策加到你的角色，讓只有代表這個工作區的 Corvo 能擔任該角色。
+3. 把權限政策附加到角色。它允許對所選模型與區域執行 `bedrock:InvokeModel*`。帳戶也需要先填妥 Anthropic 的首次使用表單，並在第一次呼叫該模型時具備 AWS Marketplace 存取權。
+4. 在 **Role ARN** 輸入角色 ARN，例如 `arn:aws:iam::123456789012:role/corvo`。
+5. 選擇 **Region**。Corvo 會從該區域，透過所屬地理區的推論設定檔（inference profile）呼叫 Bedrock。可選擇 `us-east-1`、`us-east-2`、`us-west-2`、`ca-central-1`、`eu-central-1`、`eu-west-1`、`eu-west-2`、`eu-west-3`、`eu-north-1` 與 `ap-southeast-2`。
+
+權限政策會隨模型與區域改變，請選好兩者後再複製。
+
+## 確認金鑰可用
+
+儲存時，Corvo 會先向供應商檢查你填寫的內容。若供應商拒絕，就不會儲存，對話框會說明原因，例如 **Anthropic rejected this key.**、**Azure can't find this deployment on this endpoint.** 或 **Corvo can't assume this role. Check the role's trust policy and its External ID.**
+
+儲存後，該列會顯示供應商與目前使用的設定，例如 **Claude Sonnet 5.5, key ending 1a2b**、**GPT-5.5 on prod-gpt, key ending 1a2b** 或 **Claude Sonnet 5.5 through corvo in us-east-1**。金鑰套用到所有調查需要幾分鐘，期間狀態顯示 **Saving**。第一次設定的金鑰生效前，工作區會繼續使用 Corvo 的模型。狀態顯示 **Working** 後，Agent 就會使用你的模型。
+
+Corvo 大約每 15 分鐘會再向供應商檢查一次金鑰。對 Azure OpenAI 與 AWS Bedrock 而言，這項檢查是在你的帳戶中進行一次簡短的測試呼叫。Agent 執行時也會回報問題。若供應商拒絕金鑰，或帳戶額度用完，該列會指出問題，例如 **Anthropic rejected the key** 或 **The Anthropic account is out of credit**。連續失敗兩次後，橫幅會說明 Corvo 無法使用工作區的模型金鑰，且在 Admin 更換之前調查都會失敗。Admin 會在橫幅上看到 **Change the model key**。之後只要有一次執行成功，或儲存新的金鑰，問題就會解除。
+
+## 更換或移除金鑰
+
+要更換時，選擇 **Change key**；AWS Bedrock 則選擇 **Change role**。對話框會預先選好目前的供應商與模型，並填入 Azure 的端點與部署，或 Bedrock 的角色與區域。已儲存的 API 金鑰不會顯示，請重新輸入。儲存時會檢查新的內容，並取代舊的設定。若另一位 Admin 剛好同時更改了金鑰，對話框會顯示 **Someone changed the model key just now. Check it and save again.**
+
+要停止使用自己的金鑰，選擇 **Remove**，並在 **Stop using your own key?** 確認：
+
+- 新的調查會在幾分鐘內改回使用 Corvo 的模型。
+- 當下正在執行的調查可能會失敗。
+- 確認後，Corvo 會刪除已儲存的金鑰。
+
+在 Corvo 移除金鑰，不會在供應商端撤銷它。若要確保金鑰無法再被使用，請在 Anthropic Console 或 OpenAI dashboard 撤銷，或在 Azure portal 重新產生金鑰。若是 AWS Bedrock，請把 Corvo 從角色的信任政策中移除；已經授予的存取權最長可能持續一小時。
+
+## Corvo 如何保存金鑰
+
+- Corvo 會先以 AES-256-GCM 加密 API 金鑰再儲存。加密後的值綁定你的工作區，無法當作其他工作區的金鑰解開。
+- Corvo 不會再顯示金鑰，頁面只會顯示最後四個字元。
+- 使用 AWS Bedrock 時，Corvo 不儲存任何 AWS 金鑰，只儲存角色 ARN、區域與工作區的 External ID。
+- Azure 的端點與部署，以及 Bedrock 的角色與區域都不是機密，所有成員都能在頁面上看到。

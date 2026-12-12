@@ -1,0 +1,76 @@
+---
+title: "Your own model key"
+description: "Run the agent on a model in your own Anthropic, OpenAI, Azure OpenAI, or AWS Bedrock account."
+---
+
+Corvo runs on its own model by default. An admin can switch a workspace to a model in your own provider account instead. The agent's work in that workspace then uses the model you choose, including investigations, chats, daily reports, and memory tidy-up. Calls go to your provider account, so its rate limits and quotas apply.
+
+Open **Settings → AI model**. Until a key is saved, the **AI model** row shows **Runs on Corvo's model**. Only admins can save, change, or remove the key; other members see which admins can change the page.
+
+## Providers and models
+
+| Provider | Models | What you enter |
+| --- | --- | --- |
+| Anthropic | Claude Sonnet 5.5, Claude Opus 5.5 | API key |
+| OpenAI | GPT-5.5, GPT-5.4 | API key |
+| Azure OpenAI | GPT-5.5, GPT-5.4 | Endpoint, deployment, and API key |
+| AWS Bedrock | Claude Sonnet 5.5, Claude Opus 5.5 | Role ARN and region |
+
+Choose one of these models; you can't enter another model name.
+
+## Save a key
+
+1. Open **Settings → AI model** and select **Use your own key**.
+2. Choose the **Provider** and fill in its fields, described below.
+3. Choose the **Model**.
+4. Select **Save key**, or **Save role** for AWS Bedrock.
+
+### Anthropic or OpenAI
+
+Enter the **API key**. An Anthropic key starts with `sk-ant-`; an OpenAI key starts with `sk-`. An OpenAI key needs read access to models.
+
+### Azure OpenAI
+
+- **Endpoint:** your resource's address, such as `https://acme.openai.azure.com`. It must be on `openai.azure.com`, `cognitiveservices.azure.com`, or `services.ai.azure.com`.
+- **Deployment:** the name you gave the deployment, not the model's name. It can contain letters, digits, dots, dashes, and underscores.
+- **Model in this deployment:** the model you deployed.
+- **API key:** a key from your resource's keys page.
+
+### AWS Bedrock
+
+Corvo does not take an AWS access key for Bedrock. It assumes a role in your AWS account, using an External ID that belongs to your workspace.
+
+1. The dialog shows **Role to trust**, **External ID**, **Trust policy**, and **Permissions policy**, each with a copy button.
+2. Put the trust policy on your role, so only Corvo acting for this workspace can assume it.
+3. Attach the permissions policy to the role. It allows `bedrock:InvokeModel*` for the chosen model and region. The account also needs Anthropic's first time use form completed, and AWS Marketplace access the first time it calls the model.
+4. Enter the **Role ARN**, such as `arn:aws:iam::123456789012:role/corvo`.
+5. Choose the **Region**. Corvo calls Bedrock from there, through that geography's inference profile. The choices are `us-east-1`, `us-east-2`, `us-west-2`, `ca-central-1`, `eu-central-1`, `eu-west-1`, `eu-west-2`, `eu-west-3`, `eu-north-1`, and `ap-southeast-2`.
+
+The permissions policy depends on the model and region, so copy it after choosing both.
+
+## Check that the key works
+
+When you save, Corvo first checks what you entered with the provider. If the provider refuses, nothing is saved and the dialog says why, such as **Anthropic rejected this key.**, **Azure can't find this deployment on this endpoint.**, or **Corvo can't assume this role. Check the role's trust policy and its External ID.**
+
+After a save, the row shows the provider and what is in use, such as **Claude Sonnet 5.5, key ending 1a2b**, **GPT-5.5 on prod-gpt, key ending 1a2b**, or **Claude Sonnet 5.5 through corvo in us-east-1**. The status reads **Saving** while the key reaches every investigation, which takes a few minutes. Until a first key is in place, the workspace keeps using Corvo's model. When the status reads **Working**, the agent runs on your model.
+
+Corvo checks the key with the provider again about every 15 minutes. For Azure OpenAI and AWS Bedrock, this check is a short test call in your account. Agent runs report problems too. If the provider rejects the key or the account runs out of credit, the row names the problem, such as **Anthropic rejected the key** or **The Anthropic account is out of credit**. After two failures in a row, a banner says Corvo can't use the workspace's model key and that investigations fail until an admin changes it. Admins see **Change the model key** on the banner. A working run clears the problem, and so does saving a new key.
+
+## Change or remove the key
+
+To change it, select **Change key**, or **Change role** for AWS Bedrock. The dialog opens on the provider and model in use, with the Azure endpoint and deployment or the Bedrock role and region filled in. The saved API key is never shown, so enter it again. Saving checks the new details and replaces the old ones. If another admin changed the key at the same moment, the dialog says **Someone changed the model key just now. Check it and save again.**
+
+To stop using your own key, select **Remove**, then confirm **Stop using your own key?**:
+
+- New investigations run on Corvo's model again within a few minutes.
+- An investigation running at that moment may fail.
+- Corvo deletes the stored key when you confirm.
+
+Removing the key in Corvo does not revoke it at the provider. To make sure it can't be used, revoke it in the Anthropic Console or the OpenAI dashboard, or regenerate it in the Azure portal. For AWS Bedrock, remove Corvo from the role's trust policy; access already granted can last up to an hour.
+
+## How Corvo stores the key
+
+- Corvo encrypts the API key with AES-256-GCM before storing it. The encrypted value is bound to your workspace, so it can't be opened as another workspace's key.
+- Corvo never shows the key again. The page shows only its last four characters.
+- For AWS Bedrock, Corvo stores no AWS key, only the role ARN, the region, and the workspace's External ID.
+- The Azure endpoint and deployment, and the Bedrock role and region, are not secret. Every member can see them on the page.
