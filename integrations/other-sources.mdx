@@ -3,9 +3,9 @@ title: "Other alert sources"
 description: "Send alerts from Grafana, AWS CloudWatch, Azure Monitor, or any webhook."
 ---
 
-Besides [Google Cloud](/integrations/google-cloud), Corvo can start investigations from Grafana, AWS CloudWatch, Azure Monitor, and any tool that can send a webhook. An admin connects each one from **Connectors → Alert sources**. A workspace can hold up to 10 of these connections.
+Besides [Google Cloud](/integrations/google-cloud), Corvo can start investigations from Grafana, AWS CloudWatch, Azure Monitor, and any tool that can send a webhook. An admin connects each one from **Connectors → Alert sources**. A workspace can hold up to 10 of these connections. To add another connection of a kind you already have, select **Add Grafana**, **Add AWS account**, **Add Azure**, or **Add webhook** instead of **Connect**.
 
-Each connection shows its URL and secret only once, when it is created: Grafana and Webhook show a **Webhook URL** and **Webhook secret**, AWS a **Subscription endpoint**, and Azure a **Webhook URL**, with the secret included in the endpoint or URL. Copy them before closing the dialog. How to change the secret later depends on the source; see each section below. Disconnecting a source keeps its past alerts and investigations.
+Each connection shows its secret only once, when it is created. Grafana and Webhook show a **Webhook secret** next to the **Webhook URL**; the URL stays on the connection's page. AWS shows a **Subscription endpoint** and Azure a **Webhook URL** with the secret included, so the whole endpoint or URL is shown only once. Copy them before closing the dialog. How to change the secret later depends on the source; see each section below. Disconnecting a source keeps its past alerts and investigations.
 
 ## Grafana
 

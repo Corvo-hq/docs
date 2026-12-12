@@ -27,18 +27,18 @@ The App installation sets the access ceiling. **Repos Corvo works in** selects t
 
 ## 3. Connect Google Cloud
 
-Open **Connectors** and select **Connect** on **Google Cloud**. Enter the project ID. Cloud Logging read access is always on; choose any optional Cloud Run, Cloud Monitoring, or Cloud Trace access the agent needs. Then complete the six steps, either with one script in Cloud Shell or in the Console:
+Open **Connectors** and select **Connect** on **Google Cloud**. Enter the project ID. Cloud Logging read access is always on; choose any optional Cloud Run, Cloud Monitoring, or Cloud Trace access the agent needs. Then complete the six steps. Steps 1–4 can run as one script in Cloud Shell or be done in the Console:
 
 1. Enable the listed APIs.
 2. Create the service account named in the wizard. Do not create a key.
 3. Grant that account the roles listed in Corvo.
-4. On that account, open **Principals with access** and grant Corvo's service account **Service Account Token Creator**.
+4. On that account (not on the project), grant Corvo's service account **Service Account Token Creator**.
 5. Select **Check setup** and wait for every check to pass.
 6. Choose at least one Cloud Run, GKE, or Compute Engine source and a minimum severity. Run the Cloud Shell command Corvo shows to create the `corvo-alert-sink`, then select **Check streaming**.
 
 The read-access choices in the first screen are separate from the log sources in step 6. Select only the resources whose logs should leave your project. See [Google Cloud setup](/integrations/google-cloud) for detailed steps.
 
-**Check:** On the Google Cloud page, **Alert streaming** shows **On**, and **Services Corvo watches** matches your chosen sources. Run the **Send a test error** command to try it.
+**Check:** On the Google Cloud page, **Alert streaming** starts with **On**, and **Services Corvo watches** matches your chosen sources. If the severity is WARNING or ERROR, run the **Send a test error** command to try it.
 
 ## 4. Follow an investigation
 

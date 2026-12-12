@@ -27,18 +27,18 @@ GitHub App 的安裝範圍是可存取的上限；**Repos Corvo works in** 才�
 
 ## 3. 連接 Google Cloud
 
-開啟 **Connectors**，在 **Google Cloud** 選擇 **Connect**，輸入專案 ID。Cloud Logging 讀取權固定開啟；Cloud Run、Cloud Monitoring 和 Cloud Trace 的存取權可依調查需求選擇。接著完成六個步驟，可在 Cloud Shell 執行一個指令碼，或在 Console 中操作：
+開啟 **Connectors**，在 **Google Cloud** 選擇 **Connect**，輸入專案 ID。Cloud Logging 讀取權固定開啟；Cloud Run、Cloud Monitoring 和 Cloud Trace 的存取權可依調查需求選擇。接著完成六個步驟。步驟 1–4 可在 Cloud Shell 執行一個指令碼完成，或在 Console 中操作：
 
 1. 啟用頁面列出的 API。
 2. 建立設定頁指定名稱的服務帳戶，不需建立金鑰。
 3. 將 Corvo 列出的角色授予該帳戶。
-4. 在該帳戶的 **Principals with access** 分頁，將 **Service Account Token Creator** 授予 Corvo 的服務帳戶。
+4. 在該帳戶上（不是在專案上），將 **Service Account Token Creator** 授予 Corvo 的服務帳戶。
 5. 選擇 **Check setup**，等所有檢查通過。
 6. 選擇至少一項 Cloud Run、GKE 或 Compute Engine 來源，以及最低嚴重程度。執行 Corvo 顯示的 Cloud Shell 指令建立 `corvo-alert-sink`，再選擇 **Check streaming**。
 
 第一個畫面的讀取權選項與第六步的日誌串流範圍是兩回事。只選擇你要傳送至 Corvo 的資源。詳細操作請參閱 [Google Cloud 設定](/zh-Hant/integrations/google-cloud)。
 
-**確認**：在 Google Cloud 頁面，**Alert streaming** 顯示 **On**，且 **Services Corvo watches** 符合所選來源。可執行 **Send a test error** 指令實際測試。
+**確認**：在 Google Cloud 頁面，**Alert streaming** 以 **On** 開頭，且 **Services Corvo watches** 符合所選來源。最低嚴重程度為 WARNING 或 ERROR 時，可執行 **Send a test error** 指令實際測試。
 
 ## 4. 追蹤調查
 

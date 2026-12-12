@@ -3,7 +3,7 @@ title: "調查"
 description: "在同一項調查中追蹤相關告警、分析結果與修正提案。"
 ---
 
-從工作區側欄開啟 **Investigations**。每列是一項調查，可能包含多筆原因相同的告警。**Open** 顯示尚未關閉的調查，**All** 顯示所有調查。可依 **Service**、**Status** 或 **Time** 篩選，也可用標題或告警 ID 搜尋。Corvo 收集新告警、等待調查時段結束時，頁面可能顯示 **Incoming**。
+從工作區側欄開啟 **Investigations**。每列是一項調查，可能包含多筆原因相同的告警。**Open** 顯示仍在執行或仍需處理的調查；**Done**、**Fix merged**、**Muted** 與 **Closed** 的調查只在 **All** 出現，**All** 顯示所有調查。可依 **Service**、**Status** 或 **Time** 篩選，也可用標題或告警 ID 搜尋。Corvo 收集新告警、等待調查時段結束時，頁面可能顯示 **Incoming**。
 
 <Frame caption="每列是一項調查。這是較早版本的列表，分頁與現在不同；目前的列表使用 Open 與 All。">
   ![Investigations 列表，顯示狀態篩選與告警數量](/assets/screenshots/investigations.png)
@@ -23,9 +23,9 @@ description: "在同一項調查中追蹤相關告警、分析結果與修正提
   <img src="/assets/screenshots/investigation-alerts.webp" alt="調查詳細資料，顯示七筆告警、沒有 PR，以及 Cloud Logging 連結" width="380" />
 </Frame>
 
-對話會顯示調查過程與結果。若頁面上有 **Message Corvo**，你可以在這裡追問，後續對話會沿用同一項調查。告警會先完成分派，對話才會出現；因此新收集的告警在調查開始前，會暫時顯示為 **Incoming alert**。
+對話會顯示調查過程與結果。若頁面上有訊息輸入框（**Ask about this investigation…**），你可以在這裡追問，後續對話會沿用同一項調查。告警會先完成分派，對話才會出現；因此新收集的告警在調查開始前，會暫時顯示為 **Incoming alert**。
 
-**Done** 代表最近一次執行已得出答案，不代表服務已修好。執行也可能以修正提案、沒有答案或失敗結束。請閱讀結果並審查 PR，再決定是否部署。
+**Done** 代表最近一次執行已得出答案，不代表服務已修好。執行也可能以修正提案、沒有答案或失敗結束，或被停止。請閱讀結果並審查 PR，再決定是否部署。
 
 調查功能上線前的舊告警不再另外列出。從舊連結開啟時，會顯示唯讀頁面與過去的對話。
 
@@ -40,7 +40,7 @@ Corvo 也會自動關閉沒有動靜的調查。Editor 或 Admin 可在 **Settin
 
 ## 使用 Inbox
 
-**Inbox** 列出需要人員處理的調查，例如待審查的修正提案或執行失敗的調查，也會列出執行中的工作與今天的每日報告。Editor 或 Admin 可選擇 **Clear**，在狀況改變前隱藏項目，或選擇 **Snooze** 暫緩處理。這些標記由整個工作區共用。
+**Inbox** 列出需要人員處理的調查，例如待審查的修正提案或執行失敗的調查，也會列出執行中的工作與最新一份每日報告。Editor 或 Admin 可選擇 **Clear**，在狀況改變前隱藏項目，或選擇 **Snooze** 暫緩處理。這些標記由整個工作區共用。
 
 若要接收新告警與每日報告的瀏覽器通知，請在每台裝置上開啟 **Settings → General → Notifications**。
 

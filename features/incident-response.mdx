@@ -3,7 +3,7 @@ title: "Investigations"
 description: "Follow related alerts, findings, and proposed fixes in one investigation."
 ---
 
-Open **Investigations** from the workspace sidebar. Each row represents an investigation, which may contain several alerts sharing a cause. **Open** shows investigations that are not closed, and **All** shows every investigation. Filter by **Service**, **Status**, or **Time**, or search by title or alert ID. New alerts can appear as **Incoming** while Corvo gathers them for an investigation window.
+Open **Investigations** from the workspace sidebar. Each row represents an investigation, which may contain several alerts sharing a cause. **Open** shows investigations that are running or still need attention. **Done**, **Fix merged**, **Muted**, and **Closed** investigations appear only under **All**, which shows every investigation. Filter by **Service**, **Status**, or **Time**, or search by title or alert ID. New alerts can appear as **Incoming** while Corvo gathers them for an investigation window.
 
 <Frame caption="Each row is an investigation. This earlier version of the list shows different tabs; the current list uses Open and All.">
   ![Investigations list with status filters and alert counts](/assets/screenshots/investigations.png)
@@ -23,9 +23,9 @@ Select a row to open its conversation. The header shows how many alerts it conta
   <img src="/assets/screenshots/investigation-alerts.webp" alt="Investigation details with seven alert entries, no PR, and a Cloud Logging link" width="380" />
 </Frame>
 
-The conversation shows the investigation's work and findings. If **Message Corvo** is available on the page, you can ask a follow-up question there; it continues the same investigation. Alerts are assigned before a conversation is available, so a newly collected alert briefly shows as an **Incoming alert** before its investigation starts.
+The conversation shows the investigation's work and findings. If the page shows a message box (**Ask about this investigation…**), you can ask a follow-up question there; it continues the same investigation. Alerts are assigned before a conversation is available, so a newly collected alert briefly shows as an **Incoming alert** before its investigation starts.
 
-**Done** means the latest run ended with an answer. It does not mean the underlying service has been fixed. A run can also end with a proposed fix, no answer, or a failure. Review the findings and any PR before deciding what to deploy.
+**Done** means the latest run ended with an answer. It does not mean the underlying service has been fixed. A run can also end with a proposed fix, no answer, or a failure, or be stopped. Review the findings and any PR before deciding what to deploy.
 
 Alerts from before investigations are no longer listed separately. An old link to one opens a read-only page with its past conversation.
 
@@ -40,7 +40,7 @@ Corvo also closes quiet investigations automatically. Under **Settings → Gener
 
 ## Use the Inbox
 
-**Inbox** lists investigations that need a person, such as a proposed fix to review or a failed run, along with running work and today's daily report. Editors and admins can **Clear** an item until something changes, or **Snooze** it. These marks are shared by the whole workspace.
+**Inbox** lists investigations that need a person, such as a proposed fix to review or a failed run, along with running work and the latest daily report. Editors and admins can **Clear** an item until something changes, or **Snooze** it. These marks are shared by the whole workspace.
 
 To receive browser notifications for new alerts and the daily report, turn on **Settings → General → Notifications** on each device.
 

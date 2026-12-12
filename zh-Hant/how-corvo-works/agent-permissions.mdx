@@ -13,7 +13,7 @@ description: "控制 Corvo 可以執行的 Git 與 GitHub 操作。"
 
 每次切換後系統會儲存變更。可能讓變更上線或破壞工作內容的操作，開啟前會要求確認。若儲存失敗，介面會恢復原設定並顯示錯誤。
 
-這些設定控制 Agent 在 GitHub App 可存取的所有儲存庫中，可以執行的 Git 與 GitHub 操作。PR 留言與審查、將 PR 標示為可審查，以及 MCP 伺服器，都不在這些設定範圍內。實際可存取的儲存庫還取決於 Corvo GitHub App 的安裝範圍，以及 [Corvo 使用的儲存庫](/zh-Hant/integrations/github)。
+這些設定控制 Agent 在 GitHub App 可存取的所有儲存庫中，可以執行的 Git 與 GitHub 操作。PR 留言與審查、將 PR 標示為可審查，以及 MCP 伺服器，都不在這些設定範圍內。實際可存取的儲存庫取決於 Corvo GitHub App 的安裝範圍。[Corvo 使用的儲存庫](/zh-Hant/integrations/github)是預先準備的清單；Corvo 也可以 clone App 能存取的其他儲存庫。
 
 <Frame caption="儲存庫範圍、預先準備的儲存庫與允許的操作分開設定。">
   ![GitHub App、Repos Corvo works in 與 Permissions 各自控制的範圍](/assets/diagrams/agent-access-zh.svg)

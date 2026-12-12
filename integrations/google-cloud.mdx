@@ -24,7 +24,7 @@ The IAM Service Account Credentials API (`iamcredentials.googleapis.com`) is als
 
 ## Step 1: Enable APIs
 
-With **Run one script in Cloud Shell**, one script covers steps 1–4. Select **Copy script** or **Open Cloud Shell**, and run it in Cloud Shell as an admin of the project. It enables the APIs, creates the service account if it is missing, grants the roles, and allows Corvo to use the account. Then go to [step 5](#step-5-check-setup).
+With **Run one script in Cloud Shell**, one script covers steps 1–4. Select **Copy script**, then select **Open Cloud Shell** and paste the script there. Run it as an admin of the project. It enables the APIs, creates the service account if it is missing, grants the roles, and allows Corvo to use the account. Then go to [step 5](#step-5-check-setup).
 
 With **Use the Console**, steps 1–4 are four rows. Open each row's Console link, complete the step, and tick the row. For this step, select **Enable all N APIs** and enable them in the project shown by Corvo. The list includes Cloud Logging, IAM Service Account Credentials, and the APIs for your optional read services.
 
@@ -38,7 +38,7 @@ With **Use the Console**, steps 1–4 are four rows. Open each row's Console lin
 
 ## Step 2: Create the service account
 
-Create a service account with the account ID shown in the row, such as `corvo-1a2b3c4d5e6f7a8b`. Select **Copy the account name** to copy it. Corvo creates an account ID that only this workspace uses, so follow the steps even if the project was connected to Corvo before. Its email has this form:
+Create a service account with the account ID shown in the row, such as `corvo-1a2b3c4d5e6f7a8b`. Use the copy button next to the account ID (**Copy the account name**) to copy it. Corvo creates an account ID that only this workspace uses, so follow the steps even if the project was connected to Corvo before. Its email has this form:
 
 ```text
 corvo-1a2b3c4d5e6f7a8b@YOUR_PROJECT_ID.iam.gserviceaccount.com
@@ -52,13 +52,13 @@ Do not create or download a key. A workspace connected before per-workspace acco
 
 ## Step 3: Grant roles
 
-Open the project IAM page from Corvo. Select **Grant access**, enter the Corvo service account's email as the new principal, and add every role listed in the row. Logs Viewer is always required. Save the project IAM binding.
+Open the project IAM page from Corvo. Select **Grant access**, enter the Corvo service account's email as the principal, and add every role listed in the row. Logs Viewer is always required. Save the project IAM binding.
 
 ## Step 4: Allow impersonation
 
-Select **Copy Corvo's service account** to copy Corvo's runtime account. Open the Corvo service account from step 2 in Google Cloud **Service accounts**. Open **Principals with access**, select **Grant access**, and add Corvo's runtime account. Grant it `roles/iam.serviceAccountTokenCreator` and save.
+Use the copy button in this row (**Copy Corvo's service account**) to copy Corvo's runtime account. In Google Cloud **Service accounts**, open the Corvo service account from step 2 and go to the list of principals with access to that account. Select **Grant access**, add Corvo's runtime account, grant it `roles/iam.serviceAccountTokenCreator`, and save.
 
-The grant belongs on the service account from step 2. The **Permissions** tab controls what that account itself can access and is not the place for this grant. Corvo's runtime account is the grantee; the account from step 2 is the account being impersonated.
+The grant belongs on the service account from step 2, not on the project IAM page. Corvo's runtime account is the grantee; the account from step 2 is the account being impersonated.
 
 <Frame caption="Step 3 grants access to data. Step 4 lets Corvo use that service account.">
   ![Project read roles and service account impersonation are granted to different principals](/assets/diagrams/gcp-iam.svg)
@@ -88,27 +88,29 @@ Then choose **WARNING and above**, **ERROR and above**, or **CRITICAL and above*
   ![Source picker showing Cloud Run, GKE, Compute Engine, and the resulting filter](/assets/screenshots/gcp-sources.png)
 </Frame>
 
-Corvo generates a Cloud Shell command for your selection. Run it in Cloud Shell as an admin of the project. It creates the `corvo-alert-sink` log sink, or updates it if it exists, with a Pub/Sub destination at Corvo and a filter for your sources. For example, selecting all Cloud Run services at ERROR produces a filter like:
+Corvo generates a Cloud Shell command for your selection. Run it in Cloud Shell as an admin of the project. It creates the `corvo-alert-sink` log sink with a Pub/Sub destination at Corvo and a filter for your sources. If the sink already exists, the command updates only its filter. For example, selecting all Cloud Run services at ERROR produces a filter like:
 
 ```text
 severity>=ERROR AND (resource.type="cloud_run_revision" OR logName="projects/YOUR_PROJECT_ID/logs/corvo-test")
 ```
 
-The `corvo-test` clause lets Corvo's test error through. A mixed Cloud Run, GKE, or Compute Engine selection produces a longer filter. Return to Corvo and select **Check streaming**. Corvo checks the sink, destination, live filter, publishing permission, and a test delivery.
+The `corvo-test` clause lets Corvo's test error through. The test error is written at ERROR, so with **CRITICAL and above** the filter drops it. A mixed Cloud Run, GKE, or Compute Engine selection produces a longer filter; if the filter would be too long, Corvo leaves the `corvo-test` clause out. Return to Corvo and select **Check streaming**. Corvo checks that the sink exists, is enabled, and has Corvo's destination and the expected filter. It then lets the sink's writer publish to Corvo's topic and sends a test delivery.
 
-**Check:** The **Send a test error** card appears with a `gcloud logging write` command. Run it to send a test error. On the Google Cloud page, **Alert streaming** shows **On**, and **Services Corvo watches** and **Severity** match your selection. **Finish without streaming** keeps read access connected but does not start automatic log delivery.
+**Check:** On the Google Cloud page, **Alert streaming** starts with **On**, and **Services Corvo watches** and **Severity** match your selection. **Finish without streaming** keeps read access connected but does not start automatic log delivery.
+
+With **WARNING and above** or **ERROR and above**, the **Send a test error** card also appears with a `gcloud logging write` command. Run it to send a test error. With **CRITICAL and above**, or when the `corvo-test` clause was left out, the card does not appear; streaming is still on.
 
 ## Change or stop streaming
 
-On the Google Cloud page, select **Change sources** to change severity or selected workloads. Run the revised command, then select **Check streaming**. Until then, the page says **The new sources apply once their command runs.**
+On the Google Cloud page, select **Change sources** to change severity or selected workloads. The new selection is saved when you select **Check streaming**. If the sink still has the old filter, the page says **The new sources apply once their command runs.** Run the revised command, then check again.
 
 **Stop streaming** under **Stop alert streaming** removes the sink writer's publishing access to Corvo's topic. The sink remains in your project, the service account keeps its roles, and **Resume streaming** turns it back on. **Disconnect Google Cloud** also removes the sink writer's publishing access, so logs stop reaching Corvo, and stops Corvo reading the project. The sink and the service account stay in your project; copy the command shown in the dialog to remove Corvo's Token Creator grant.
 
 ## Troubleshooting
 
-- **API check fails:** Confirm each listed API is enabled in the project ID shown by Corvo, including IAM Service Account Credentials.
-- **Read role fails:** Check project IAM for the exact Corvo service account email and the role named by the failed row.
-- **Token Creator fails:** In the service account → **Principals with access**, check that Corvo's runtime account has `roles/iam.serviceAccountTokenCreator`.
+- **IAM Credentials API is not enabled:** Enable the IAM Service Account Credentials API in the project ID shown by Corvo (step 1), then check again.
+- **Read role fails:** Check project IAM for the exact Corvo service account email and the role named by the failed row. If the role is already granted, check that the service's API is enabled (step 1); Google Cloud reports a disabled API the same way as a missing role.
+- **Token Creator fails:** In the principals with access to the service account from step 2, check that Corvo's runtime account has `roles/iam.serviceAccountTokenCreator`.
 - **Another Corvo workspace already reads it:** A project can be connected to one Corvo workspace at a time.
-- **Sink check fails:** Check that `corvo-alert-sink` exists, is enabled, and sends to Corvo. If its filter does not match the services picked in Corvo, run the command again. Then select **Check again**.
-- **No investigations arrive:** Check that **Alert streaming** is **On**, review **Services Corvo watches**, and confirm the source is writing logs at or above the selected severity. Read access alone does not stream logs.
+- **Sink check fails:** Check that `corvo-alert-sink` exists, is enabled, and sends to Corvo. If its filter does not match the services picked in Corvo, run the command again. The command does not change an existing sink's destination; if the sink sends somewhere else, update its destination in the Console, or delete the sink and run the command again. Then select **Check again**.
+- **No investigations arrive:** Check that **Alert streaming** shows **On**, review **Services Corvo watches**, and confirm the source is writing logs at or above the selected severity. Read access alone does not stream logs.

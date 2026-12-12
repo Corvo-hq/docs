@@ -3,11 +3,11 @@ title: "Daily reports"
 description: "Review the previous 24 hours of errors and their handling."
 ---
 
-A daily report summarizes the previous 24 hours of error activity. It shows alert, investigation, and PR counts, alerts by hour, what needs you and what was handled, and the distinct errors with available Cloud Logging or PR links.
+A daily report summarizes the previous 24 hours of error activity. It shows alert, investigation, and PRs-to-review counts, alerts by hour, what needs you and what was handled, and the distinct errors with available Cloud Logging or PR links.
 
 ## Schedule delivery
 
-Open **Reports** in your workspace. The header shows the current schedule, such as **Every day at 09:00**. An editor or admin selects **Change** and sets **Time**, or chooses **Off** if you only want reports on demand. The workspace's **Time zone**, under **Settings → General**, determines the schedule and the local calendar day used in report history.
+Open **Reports** in your workspace. The header shows the current schedule, such as **Every day at 09:00 to #alerts on Discord**, or **Every day at 09:00, in Reports only** when no chat is connected. An editor or admin selects **Change** and sets **Time**, or chooses **Off** if you only want reports on demand. The workspace's **Time zone**, under **Settings → General**, determines the schedule and the local calendar day used in report history.
 
 <Frame caption="An earlier version of the schedule settings. The schedule is now set from Reports → Change.">
   ![Daily report settings with Timezone and Push time](/assets/screenshots/report-schedule.webp)
@@ -20,13 +20,15 @@ Reports go to the same places as investigation alerts: each connected Discord ch
 To generate a report on demand:
 
 - **Telegram:** When the Chat bot is connected to a DM, send `/daily_report` in that DM. This command is not supported in groups.
-- **Discord:** Use `/daily-report` in the connected server. Only you see the reply.
-- **Slack:** Use `/corvo daily-report`. Only you see the reply.
+- **Discord:** Use `/daily-report` in the connected server.
+- **Slack:** Use `/corvo daily-report`.
 - **Corvo:** An editor or admin selects **Generate report** on **Reports**.
+
+In Discord and Slack, the command's reply is visible only to you. A newly generated report is posted where your alerts go, not only to you. If a report was generated in the last 30 minutes, the command sends that report again only to you instead of generating a new one.
 
 If generation is already running or a cooldown applies, follow the response before asking again.
 
-Open **Reports** in Corvo. The list shows the newest reports first, one per local calendar day. Open a report to read its time range, summary, and the investigations that need you or were handled. Expand the distinct errors to follow a **Pull request** or **Error log** link when available. A PR marked **Open** still needs review.
+Open **Reports** in Corvo. The list shows the newest reports first, one per local calendar day. Open a report to read its time range, summary, and the investigations that need you or were handled. Expand the distinct errors to follow a **Pull request** or **Error log** link when available. A PR marked **Draft** or **Open** still needs review.
 
 <Frame caption="An earlier version of the report list, ordered by local date">
   ![Daily report history ordered by local date](/assets/screenshots/reports-list.png)
@@ -36,4 +38,4 @@ Open **Reports** in Corvo. The list shows the newest reports first, one per loca
   ![Daily report detail with summary, occurrence count, and an Error log link](/assets/screenshots/report-detail.webp)
 </Frame>
 
-If a scheduled report does not arrive, check the connected chats in **Connectors**, the time zone in **Settings → General**, and the schedule in **Reports**. Use an on-demand command to test delivery.
+If a scheduled report does not arrive, check the connected chats in **Connectors**, the time zone in **Settings → General**, and the schedule in **Reports**. Use an on-demand command to test delivery, more than 30 minutes after the last report.

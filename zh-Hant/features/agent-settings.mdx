@@ -13,7 +13,7 @@ description: "設定指示、管理技能並連接 MCP 伺服器。"
   ![Custom instructions 編輯區，顯示團隊指示與 Save 按鈕](/assets/screenshots/agent-instructions.webp)
 </Frame>
 
-這些指示會套用至 Agent 的對話、告警調查與 PR 回覆。這裡適合寫工作方式；服務與團隊的長期事實請放在[記憶](/zh-Hant/features/memory)。Agent 仍會遵循既有的安全規則與工具限制。
+這些指示會套用至 Agent 的每次執行，包括對話、告警調查與 PR 回覆。這裡適合寫工作方式；服務與團隊的長期事實請放在[記憶](/zh-Hant/features/memory)。Agent 仍會遵循既有的安全規則與工具限制。
 
 例如：
 
@@ -69,7 +69,7 @@ MCP 伺服器會提供 Corvo 可呼叫的外部工具。Corvo 支援透過 HTTP 
 
 ## 管理連線
 
-使用 **Manage** 開啟伺服器，可查看其工具並變更 **Tools**；選擇 **Off** 即停止使用。**Remove** 會刪除伺服器，以及其儲存的金鑰或登入資訊。
+選擇伺服器名稱或 **Manage** 開啟伺服器頁面，可查看其工具並變更 **Tools**；選擇 **Off** 即停止使用。**Remove** 會刪除伺服器，以及其儲存的金鑰或登入資訊。
 
 **Working** 代表連線成功，並顯示已開啟的工具數量。若顯示 **Needs sign-in**、**Sign-in expired** 或 **Can't reach**，請先處理該狀態再使用工具。
 

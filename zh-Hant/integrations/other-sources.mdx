@@ -3,9 +3,9 @@ title: "其他告警來源"
 description: "從 Grafana、AWS CloudWatch、Azure Monitor 或任何 Webhook 傳送告警。"
 ---
 
-除了 [Google Cloud](/zh-Hant/integrations/google-cloud)，Corvo 也能從 Grafana、AWS CloudWatch、Azure Monitor，以及任何可傳送 Webhook 的工具開始調查。管理員可從 **Connectors → Alert sources** 逐一連接。每個工作區最多可建立 10 個這類連接。
+除了 [Google Cloud](/zh-Hant/integrations/google-cloud)，Corvo 也能從 Grafana、AWS CloudWatch、Azure Monitor，以及任何可傳送 Webhook 的工具開始調查。管理員可從 **Connectors → Alert sources** 逐一連接。每個工作區最多可建立 10 個這類連接。若要再新增同類型的連接，請改選 **Add Grafana**、**Add AWS account**、**Add Azure** 或 **Add webhook**，而不是 **Connect**。
 
-每個連接只會在建立時顯示一次 URL 與密鑰：Grafana 與 Webhook 會顯示 **Webhook URL** 與 **Webhook secret**，AWS 會顯示 **Subscription endpoint**，Azure 會顯示 **Webhook URL**；AWS 與 Azure 的密鑰已包含在端點或 URL 中。關閉對話框前請先複製。之後更換密鑰的方式依來源而定，請參閱下方各節。中斷連接某個來源後，其過往告警與調查仍會保留。
+每個連接只會在建立時顯示一次密鑰。Grafana 與 Webhook 會在 **Webhook URL** 旁顯示 **Webhook secret**；URL 之後仍會顯示在連接頁面。AWS 的 **Subscription endpoint** 與 Azure 的 **Webhook URL** 已包含密鑰，因此整個端點或 URL 只會顯示一次。關閉對話框前請先複製。之後更換密鑰的方式依來源而定，請參閱下方各節。中斷連接某個來源後，其過往告警與調查仍會保留。
 
 ## Grafana
 

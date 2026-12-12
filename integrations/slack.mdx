@@ -3,7 +3,7 @@ title: "Slack"
 description: "Send alerts to a Slack channel and ask Corvo in your Slack workspace."
 ---
 
-An admin can connect one Slack workspace to a Corvo workspace. Corvo posts alerts and daily reports to one Slack channel, and answers when mentioned in any channel it has joined.
+An admin can connect one Slack workspace to a Corvo workspace. Corvo posts alerts and daily reports to one Slack channel, and answers when mentioned in channels it has joined, except channels shared with other organizations.
 
 ## Connect Slack
 
@@ -11,18 +11,20 @@ An admin can connect one Slack workspace to a Corvo workspace. Corvo posts alert
 2. On Slack's install page, choose your Slack workspace and the channel that should receive alerts.
 3. Return to Corvo. The Slack row should show **Alerts to** your channel.
 
-Select **Send test** on the Slack page to post a test message. If Slack says Corvo is not in the channel, type `/invite @Corvo` in that channel and send the test again. Alerts are not posted to channels shared with other organizations.
+Select **Send test** on the Slack page to post a test message. If Slack says Corvo is not in the channel, type `/invite @Corvo` in that channel and send the test again. Corvo neither posts alerts to nor answers in channels shared with other organizations.
 
 ## Ask Corvo
 
-Mention `@Corvo` with your question in any channel Corvo has joined. Corvo answers in that message's thread. Replies in an alert's thread continue that investigation. Members and guests of the connected Slack workspace can ask, and they share this Corvo workspace's tool permissions.
+Mention `@Corvo` with your question in a channel Corvo has joined. Corvo doesn't answer in channels shared with other organizations, and `/corvo steer` can't be used there. Corvo answers in that message's thread. Replies in an alert's thread continue that investigation. Members and guests of the connected Slack workspace can ask, and they share this Corvo workspace's tool permissions.
 
 | Action | Command |
 | --- | --- |
 | Stop the active turn | `/corvo stop` |
 | Change the instructions from the next step | `/corvo steer Check the logs first` |
-| Request a daily report (only you see the reply) | `/corvo daily-report` |
+| Request a daily report | `/corvo daily-report` |
 
 In an alert's thread, type `@Corvo /stop` or `@Corvo /steer …` instead.
+
+The reply to `/corvo daily-report` is visible only to you. A newly generated report is posted where your alerts go; if one was generated in the last 30 minutes, it is sent again only to you. See [Daily reports](/features/daily-reports).
 
 **Disconnect Slack** stops Corvo posting to the channel and removes its access to that Slack workspace.

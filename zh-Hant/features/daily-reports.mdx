@@ -3,11 +3,11 @@ title: "每日報告"
 description: "查看過去 24 小時的錯誤與處理狀態。"
 ---
 
-每日報告彙整過去 24 小時的錯誤活動，列出告警、調查與 PR 數量、每小時告警數、需要你處理及已處理的項目，以及不同的錯誤和可用的 Cloud Logging 或 PR 連結。
+每日報告彙整過去 24 小時的錯誤活動，列出告警數、調查數與待審查 PR 數、每小時告警數、需要你處理及已處理的項目，以及不同的錯誤和可用的 Cloud Logging 或 PR 連結。
 
 ## 設定定期傳送
 
-在工作區開啟 **Reports**。頁首會顯示目前的排程，例如 **Every day at 09:00**。Editor 或 Admin 可選擇 **Change** 設定 **Time**；若只想手動要求報告，可選擇 **Off**。排程與報告歷史紀錄的當地日期，都依 **Settings → General** 中工作區的 **Time zone** 決定。
+在工作區開啟 **Reports**。頁首會顯示目前的排程，例如 **Every day at 09:00 to #alerts on Discord**；沒有連接聊天目的地時顯示 **Every day at 09:00, in Reports only**。Editor 或 Admin 可選擇 **Change** 設定 **Time**；若只想手動要求報告，可選擇 **Off**。排程與報告歷史紀錄的當地日期，都依 **Settings → General** 中工作區的 **Time zone** 決定。
 
 <Frame caption="較早版本的排程設定。現在請從 Reports → Change 設定排程。">
   ![Daily report 設定，顯示 Timezone 與 Push time](/assets/screenshots/report-schedule.webp)
@@ -20,13 +20,15 @@ description: "查看過去 24 小時的錯誤與處理狀態。"
 若要即時產生報告：
 
 - **Telegram**：若 Chat bot 連接的是私訊，可在該私訊傳送 `/daily_report`。群組目前不支援這個指令。
-- **Discord**：在已連接的伺服器使用 `/daily-report`。只有你會看到回覆。
-- **Slack**：使用 `/corvo daily-report`。只有你會看到回覆。
+- **Discord**：在已連接的伺服器使用 `/daily-report`。
+- **Slack**：使用 `/corvo daily-report`。
 - **Corvo**：Editor 或 Admin 可在 **Reports** 選擇 **Generate report**。
+
+在 Discord 與 Slack，指令的回覆只有你看得到。新產生的報告會送到告警所在的聊天，不只給你。若 30 分鐘內已產生過報告，指令只會把那份報告重送給你，不會產生新報告。
 
 若系統正在產生報告，或仍在冷卻時間內，請依回覆稍後再試。
 
-在 Corvo 開啟 **Reports**。列表以新到舊排序，每個當地日期顯示一份報告。開啟報告可查看涵蓋時段、摘要，以及需要你處理或已處理的調查。展開不同的錯誤，可使用其 **Pull request** 或 **Error log** 連結（若有提供）。標示為 **Open** 的 PR 仍待審查。
+在 Corvo 開啟 **Reports**。列表以新到舊排序，每個當地日期顯示一份報告。開啟報告可查看涵蓋時段、摘要，以及需要你處理或已處理的調查。展開不同的錯誤，可使用其 **Pull request** 或 **Error log** 連結（若有提供）。標示為 **Draft** 或 **Open** 的 PR 仍待審查。
 
 <Frame caption="較早版本的報告列表，依當地日期排序">
   ![依當地日期排序的每日報告歷史紀錄](/assets/screenshots/reports-list.png)
@@ -36,4 +38,4 @@ description: "查看過去 24 小時的錯誤與處理狀態。"
   ![每日報告的摘要、發生次數與 Error log 連結](/assets/screenshots/report-detail.webp)
 </Frame>
 
-若定期報告未送達，請在 **Connectors** 檢查已連接的聊天目的地，在 **Settings → General** 檢查時區，並在 **Reports** 檢查排程。也可用上述手動指令測試傳送。
+若定期報告未送達，請在 **Connectors** 檢查已連接的聊天目的地，在 **Settings → General** 檢查時區，並在 **Reports** 檢查排程。也可在上一份報告產生超過 30 分鐘後，用上述手動指令測試傳送。

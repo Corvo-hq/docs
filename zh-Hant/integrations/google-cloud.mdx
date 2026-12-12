@@ -24,7 +24,7 @@ Google Cloud 設定分成兩部分：**讀取權**讓 Corvo 在調查時查詢�
 
 ## 步驟 1：啟用 API
 
-使用 **Run one script in Cloud Shell** 時，一個指令碼即可完成步驟 1–4。選擇 **Copy script** 或 **Open Cloud Shell**，以專案管理員身分在 Cloud Shell 執行。指令碼會啟用 API、在服務帳戶不存在時建立帳戶、授予角色，並允許 Corvo 使用該帳戶。接著前往[步驟 5](#步驟-5：檢查設定)。
+使用 **Run one script in Cloud Shell** 時，一個指令碼即可完成步驟 1–4。選擇 **Copy script**，再選擇 **Open Cloud Shell**，把指令碼貼上，以專案管理員身分執行。指令碼會啟用 API、在服務帳戶不存在時建立帳戶、授予角色，並允許 Corvo 使用該帳戶。接著前往[步驟 5](#步驟-5：檢查設定)。
 
 使用 **Use the Console** 時，步驟 1–4 會顯示為四列。開啟每一列的 Console 連結，完成該步驟後勾選該列。此步驟請選擇 **Enable all N APIs**，在 Corvo 顯示的專案中啟用。清單包含 Cloud Logging、IAM Service Account Credentials，以及你選擇的其他服務。
 
@@ -38,7 +38,7 @@ Google Cloud 設定分成兩部分：**讀取權**讓 Corvo 在調查時查詢�
 
 ## 步驟 2：建立服務帳戶
 
-建立服務帳戶，帳戶 ID 使用該列顯示的值，例如 `corvo-1a2b3c4d5e6f7a8b`。選擇 **Copy the account name** 即可複製。Corvo 產生的帳戶 ID 只供這個工作區使用，因此即使專案先前已連接過 Corvo，也請依步驟操作。電子郵件地址格式如下：
+建立服務帳戶，帳戶 ID 使用該列顯示的值，例如 `corvo-1a2b3c4d5e6f7a8b`。用帳戶 ID 旁的複製按鈕（**Copy the account name**）即可複製。Corvo 產生的帳戶 ID 只供這個工作區使用，因此即使專案先前已連接過 Corvo，也請依步驟操作。電子郵件地址格式如下：
 
 ```text
 corvo-1a2b3c4d5e6f7a8b@YOUR_PROJECT_ID.iam.gserviceaccount.com
@@ -52,13 +52,13 @@ corvo-1a2b3c4d5e6f7a8b@YOUR_PROJECT_ID.iam.gserviceaccount.com
 
 ## 步驟 3：授予角色
 
-從 Corvo 開啟專案 IAM 頁面。選擇 **Grant access**，將 Corvo 服務帳戶的地址填入新主體，加入該列列出的所有角色。Logs Viewer 一定要授予。儲存專案 IAM 設定。
+從 Corvo 開啟專案 IAM 頁面。選擇 **Grant access**，將 Corvo 服務帳戶的地址填入主體，加入該列列出的所有角色。Logs Viewer 一定要授予。儲存專案 IAM 設定。
 
 ## 步驟 4：允許模擬身分
 
-選擇 **Copy Corvo's service account**，複製 Corvo 的執行帳戶。在 Google Cloud 的 **Service accounts** 開啟步驟 2 的 Corvo 服務帳戶，進入 **Principals with access**，選擇 **Grant access**，加入 Corvo 的執行帳戶。授予 `roles/iam.serviceAccountTokenCreator`，然後儲存。
+用這一列的複製按鈕（**Copy Corvo's service account**）複製 Corvo 的執行帳戶。在 Google Cloud 的 **Service accounts** 開啟步驟 2 的 Corvo 服務帳戶，前往可存取該帳戶的主體清單，選擇 **Grant access**，加入 Corvo 的執行帳戶，授予 `roles/iam.serviceAccountTokenCreator`，然後儲存。
 
-這項授權要設在步驟 2 的服務帳戶上。**Permissions** 分頁管理的是該帳戶本身可存取的資源，不是這項授權的位置。Corvo 的執行帳戶是被授權者，步驟 2 的帳戶是被模擬的帳戶。
+這項授權要設在步驟 2 的服務帳戶上，不是專案 IAM 頁面。Corvo 的執行帳戶是被授權者，步驟 2 的帳戶是被模擬的帳戶。
 
 <Frame caption="第三步授予資料讀取權；第四步讓 Corvo 使用該服務帳戶。">
   ![專案讀取角色與服務帳戶模擬身分分別授予不同主體](/assets/diagrams/gcp-iam-zh.svg)
@@ -88,27 +88,29 @@ corvo-1a2b3c4d5e6f7a8b@YOUR_PROJECT_ID.iam.gserviceaccount.com
   ![來源選擇器，顯示 Cloud Run、GKE、Compute Engine 與產生的篩選條件](/assets/screenshots/gcp-sources.png)
 </Frame>
 
-Corvo 會依你的選擇產生 Cloud Shell 指令。請以專案管理員身分在 Cloud Shell 執行。指令會建立 `corvo-alert-sink` 日誌接收器（若已存在則更新），目的地是 Corvo 的 Pub/Sub，篩選條件對應你選擇的來源。例如選取所有 Cloud Run 服務且最低嚴重程度為 ERROR 時，篩選條件類似：
+Corvo 會依你的選擇產生 Cloud Shell 指令。請以專案管理員身分在 Cloud Shell 執行。指令會建立 `corvo-alert-sink` 日誌接收器，目的地是 Corvo 的 Pub/Sub，篩選條件對應你選擇的來源。若接收器已存在，指令只會更新它的篩選條件。例如選取所有 Cloud Run 服務且最低嚴重程度為 ERROR 時，篩選條件類似：
 
 ```text
 severity>=ERROR AND (resource.type="cloud_run_revision" OR logName="projects/YOUR_PROJECT_ID/logs/corvo-test")
 ```
 
-`corvo-test` 條件讓 Corvo 的測試錯誤能夠通過。同時選取 Cloud Run、GKE 或 Compute Engine 時，條件會更長。回到 Corvo 選擇 **Check streaming**。系統會檢查日誌接收器、目的地、實際篩選條件、發布權限，以及測試傳送。
+`corvo-test` 條件讓 Corvo 的測試錯誤能夠通過。測試錯誤以 ERROR 寫入，所以選 **CRITICAL and above** 時會被篩選條件擋下。同時選取 Cloud Run、GKE 或 Compute Engine 時，條件會更長；條件過長時，Corvo 會省略 `corvo-test` 條件。回到 Corvo 選擇 **Check streaming**。Corvo 會檢查日誌接收器是否存在、是否啟用，以及目的地與篩選條件是否正確；接著讓接收器的寫入帳戶能發布到 Corvo 的 Topic，並送出一次測試傳送。
 
-**確認**：畫面出現 **Send a test error** 卡片，內含 `gcloud logging write` 指令。執行該指令傳送測試錯誤。在 Google Cloud 頁面，**Alert streaming** 顯示 **On**，且 **Services Corvo watches** 與 **Severity** 符合你的選擇。選擇 **Finish without streaming** 只會保留讀取權，不會開始自動傳送日誌。
+**確認**：在 Google Cloud 頁面，**Alert streaming** 以 **On** 開頭，且 **Services Corvo watches** 與 **Severity** 符合你的選擇。選擇 **Finish without streaming** 只會保留讀取權，不會開始自動傳送日誌。
+
+選 **WARNING and above** 或 **ERROR and above** 時，畫面還會出現 **Send a test error** 卡片，內含 `gcloud logging write` 指令。執行該指令傳送測試錯誤。選 **CRITICAL and above**，或 `corvo-test` 條件被省略時，不會出現這張卡片，但串流仍已開啟。
 
 ## 變更或停止串流
 
-在 Google Cloud 頁面選擇 **Change sources**，可修改嚴重程度與監控來源。執行更新後的指令，再選擇 **Check streaming**。在此之前，頁面會顯示 **The new sources apply once their command runs.**
+在 Google Cloud 頁面選擇 **Change sources**，可修改嚴重程度與監控來源。選擇 **Check streaming** 時才會儲存新的選擇。若日誌接收器仍是舊的篩選條件，頁面會顯示 **The new sources apply once their command runs.**；執行更新後的指令，再檢查一次。
 
 在 **Stop alert streaming** 下選擇 **Stop streaming**，會移除日誌接收器發布至 Corvo Topic 的權限。接收器仍保留在你的專案中，服務帳戶的角色也不變；選擇 **Resume streaming** 可重新開啟串流。**Disconnect Google Cloud** 同樣會移除日誌接收器發布至 Corvo Topic 的權限，日誌不再傳送給 Corvo，Corvo 也會停止讀取該專案。日誌接收器與服務帳戶仍保留在你的專案中；請複製對話框中顯示的指令，移除授予 Corvo 的 Token Creator 權限。
 
 ## 疑難排解
 
-- **API 檢查失敗**：確認 Corvo 列出的 API 都在指定專案啟用，包括 IAM Service Account Credentials。
-- **讀取角色檢查失敗**：在專案 IAM 核對 Corvo 服務帳戶的確切地址，以及失敗項目指定的角色。
-- **Token Creator 檢查失敗**：在該服務帳戶 → **Principals with access**，確認 Corvo 的執行帳戶具有 `roles/iam.serviceAccountTokenCreator`。
+- **IAM Credentials API 未啟用**：在 Corvo 顯示的專案 ID 啟用 IAM Service Account Credentials API（步驟 1），再檢查一次。
+- **讀取角色檢查失敗**：在專案 IAM 核對 Corvo 服務帳戶的確切地址，以及失敗項目指定的角色。若角色已授予，請確認該服務的 API 已啟用（步驟 1）；Google Cloud 對未啟用的 API 與缺少角色回報的方式相同。
+- **Token Creator 檢查失敗**：在可存取步驟 2 服務帳戶的主體清單中，確認 Corvo 的執行帳戶具有 `roles/iam.serviceAccountTokenCreator`。
 - **專案已由其他 Corvo 工作區讀取**：一個專案同一時間只能連接一個 Corvo 工作區。
-- **日誌接收器檢查失敗**：確認 `corvo-alert-sink` 存在、已啟用，且傳送至 Corvo。若篩選條件與 Corvo 中選擇的服務不符，請重新執行指令，再選擇 **Check again**。
-- **沒有收到調查**：確認 **Alert streaming** 為 **On**，檢查 **Services Corvo watches**，並確認所選來源有寫入達到最低嚴重程度的日誌。只有讀取權不會自動傳送日誌。
+- **日誌接收器檢查失敗**：確認 `corvo-alert-sink` 存在、已啟用，且傳送至 Corvo。若篩選條件與 Corvo 中選擇的服務不符，請重新執行指令。指令不會變更既有接收器的目的地；若接收器傳送到其他地方，請在 Console 更新目的地，或刪除接收器後重新執行指令。最後選擇 **Check again**。
+- **沒有收到調查**：確認 **Alert streaming** 顯示 **On**，檢查 **Services Corvo watches**，並確認所選來源有寫入達到最低嚴重程度的日誌。只有讀取權不會自動傳送日誌。

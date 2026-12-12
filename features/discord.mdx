@@ -23,7 +23,7 @@ For example: “@Corvo how many checkout payments failed in the last hour?” Gi
 
 1. Find the investigation alert in the connected alert channel.
 2. Open the alert's thread, which Corvo creates when it posts the alert, and send your question. Using Discord's **Reply** action on the alert also reaches that thread.
-3. Continue the discussion inside the thread; you do not need to mention the bot on each reply.
+3. Continue the discussion inside the thread; you do not need to mention the bot on each reply. Messages that mention someone else or reply to a teammate don't reach Corvo.
 
 This thread uses the investigation's conversation, including its prior work. A general channel mention uses the channel's separate history. If Corvo says the alert is still being assigned, send your question again after the investigation is available. Older alerts from before investigations are read-only; ask about them in a new channel conversation.
 
@@ -31,4 +31,4 @@ This thread uses the investigation's conversation, including its prior work. A g
 
 Use `/stop` in the channel or thread whose active turn you want to stop. Use `/steer` and fill in **instruction** to change what Corvo should do from its next step, such as “Check the deployed revision before editing.” Normal follow-up messages can wait while a turn is running.
 
-Use `/daily-report` to request a daily report; only you see the reply. See [Daily reports](/features/daily-reports).
+Use `/daily-report` to request a daily report. The reply is visible only to you, but a newly generated report is posted where your alerts go. See [Daily reports](/features/daily-reports).

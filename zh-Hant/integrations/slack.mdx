@@ -3,7 +3,7 @@ title: "Slack"
 description: "將告警傳送到 Slack 頻道，並在 Slack 工作區向 Corvo 提問。"
 ---
 
-管理員可將一個 Slack 工作區連接到 Corvo 工作區。Corvo 會將告警與每日報告傳送到一個 Slack 頻道；在它已加入的任何頻道中被提及時，也會回答問題。
+管理員可將一個 Slack 工作區連接到 Corvo 工作區。Corvo 會將告警與每日報告傳送到一個 Slack 頻道；在它已加入的頻道中被提及時，也會回答問題，但與其他組織共用的頻道除外。
 
 ## 連接 Slack
 
@@ -11,18 +11,20 @@ description: "將告警傳送到 Slack 頻道，並在 Slack 工作區向 Corvo 
 2. 在 Slack 的安裝頁面，選擇你的 Slack 工作區，以及要接收告警的頻道。
 3. 回到 Corvo，確認 Slack 列顯示 **Alerts to**，後面接著你的頻道。
 
-在 Slack 頁面選擇 **Send test**，傳送測試訊息。若 Slack 表示 Corvo 不在該頻道中，請在該頻道輸入 `/invite @Corvo`，再重新傳送測試。告警不會傳送到與其他組織共用的頻道。
+在 Slack 頁面選擇 **Send test**，傳送測試訊息。若 Slack 表示 Corvo 不在該頻道中，請在該頻道輸入 `/invite @Corvo`，再重新傳送測試。Corvo 不會在與其他組織共用的頻道傳送告警，也不會在那裡回答。
 
 ## 向 Corvo 提問
 
-在 Corvo 已加入的任何頻道中，提及 `@Corvo` 並附上問題。Corvo 會在該訊息的討論串中回覆。在告警的討論串中回覆，則會延續該項調查。已連接 Slack 工作區的成員與訪客都可以提問，並共用這個 Corvo 工作區的工具權限。
+在 Corvo 已加入的頻道中，提及 `@Corvo` 並附上問題。Corvo 不會在與其他組織共用的頻道回答，`/corvo steer` 也不能在那裡使用。Corvo 會在該訊息的討論串中回覆。在告警的討論串中回覆，則會延續該項調查。已連接 Slack 工作區的成員與訪客都可以提問，並共用這個 Corvo 工作區的工具權限。
 
 | 操作 | 指令 |
 | --- | --- |
 | 停止正在執行的回合 | `/corvo stop` |
 | 從下一步調整執行方向 | `/corvo steer 先檢查日誌` |
-| 要求每日報告（回覆只有你看得到） | `/corvo daily-report` |
+| 要求每日報告 | `/corvo daily-report` |
 
 在告警的討論串中，請改為輸入 `@Corvo /stop` 或 `@Corvo /steer …`。
+
+`/corvo daily-report` 的回覆只有你看得到。新產生的報告會送到告警所在的聊天；若 30 分鐘內已產生過，則只重送給你。詳見[每日報告](/zh-Hant/features/daily-reports)。
 
 **Disconnect Slack** 會停止 Corvo 傳送訊息到該頻道，並移除它對該 Slack 工作區的存取權。
