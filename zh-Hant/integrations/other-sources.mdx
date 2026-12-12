@@ -1,0 +1,42 @@
+---
+title: "其他告警來源"
+description: "從 Grafana、AWS CloudWatch、Azure Monitor 或任何 Webhook 傳送告警。"
+---
+
+除了 [Google Cloud](/zh-Hant/integrations/google-cloud)，Corvo 也能從 Grafana、AWS CloudWatch、Azure Monitor，以及任何可傳送 Webhook 的工具開始調查。管理員可從 **Connectors → Alert sources** 逐一連接。每個工作區最多可建立 10 個這類連接。若要再新增同類型的連接，請改選 **Add Grafana**、**Add AWS account**、**Add Azure** 或 **Add webhook**，而不是 **Connect**。
+
+每個連接只會在建立時顯示一次密鑰。Grafana 與 Webhook 會在 **Webhook URL** 旁顯示 **Webhook secret**；URL 之後仍會顯示在連接頁面。AWS 的 **Subscription endpoint** 與 Azure 的 **Webhook URL** 已包含密鑰，因此整個端點或 URL 只會顯示一次。關閉對話框前請先複製。之後更換密鑰的方式依來源而定，請參閱下方各節。中斷連接某個來源後，其過往告警與調查仍會保留。
+
+## Grafana
+
+1. 在 **Grafana** 選擇 **Connect**。輸入 **Name**、Grafana 的 **URL**、**Org ID**（通常為 `1`），以及具備 Viewer 角色之服務帳戶的 **Service account token**。
+2. 複製 **Webhook URL** 與 **Webhook secret**。
+3. 在 Grafana Alerting 中新增聯絡點（contact point），選擇 Webhook 整合並填入 Webhook URL。Grafana 12 以上版本，請將 HMAC 簽章密鑰設為 Webhook 密鑰，並將時間戳記標頭設為 `X-Grafana-Alerting-Timestamp`。較舊版本請新增 `X-Corvo-Secret` 標頭，值為該密鑰。保留預設的 payload。
+4. 從聯絡點傳送測試，再於通知政策（notification policies）中，將要調查的告警路由到這個聯絡點。
+
+調查期間，Corvo 可使用這個 Token 讀取 Grafana 的 Prometheus、Loki 與 Tempo 資料來源、儀表板及告警規則。若要更換 Token 而不變更 Webhook URL 或密鑰，請使用 **Replace token**。若要更換 Webhook 密鑰，請選擇 **Rotate secret**，更新聯絡點，再選擇 **Retire old secret**。
+
+## AWS CloudWatch
+
+1. 在 **AWS** 選擇 **Connect**，輸入 **Name**，並複製 **Subscription endpoint**。
+2. 在警示（alarm）所在的區域建立標準 SNS 主題，並以 HTTPS 通訊協定將該端點加入訂閱。請保持 raw message delivery 關閉。Corvo 會自動確認訂閱。
+3. 將該主題設為每個警示在 ALARM 與 OK 狀態時的通知對象。
+
+每個連接只接受一個 AWS 帳戶。Corvo 會讀取告警中的警示內容，不會查詢 AWS。若要更換密鑰，請選擇 **Rotate secret** 取得新的訂閱端點，將主題訂閱到新端點，待新訂閱確認後刪除舊訂閱，再選擇 **Retire old secret**。中斷連接後，請自行在 AWS 刪除 SNS 訂閱。
+
+## Azure Monitor
+
+1. 在 **Azure** 選擇 **Connect**，輸入 **Name**，並複製 **Webhook URL**。
+2. 在告警規則使用的動作群組（action group）中，新增使用該 URL 的 Webhook 動作，並開啟通用告警結構描述（common alert schema）。
+3. 將該動作群組加入每個需要傳送到 Corvo 的告警規則。可使用動作群組的測試功能傳送範例告警。
+
+Corvo 會讀取告警的規則、嚴重程度與目標資源，不會查詢 Azure。若要更換 URL，請選擇 **Rotate URL**，更新動作群組，再選擇 **Retire old URL**。
+
+## Webhook
+
+1. 在 **Webhook** 選擇 **Connect**，輸入 **Name**，並複製 **Webhook URL** 與 **Webhook secret**。
+2. 從你的工具將每則告警以 JSON `POST` 傳送到 Webhook URL，並加上標頭 `Authorization: Bearer <secret>`。
+
+只有 `title` 為必填。選填欄位包括 `status`（`firing` 或 `resolved`）、`dedup_key`、`group`、`description`、`severity`、`service`、`started_at`、`links` 與 `details`。傳送 `"test": true` 可測試連接。連接器頁面提供完整格式與範例。Corvo 會依據告警內容，以及工作區已連接的其他資料來源進行調查。
+
+若要更換密鑰，請選擇 **Rotate secret**，將新的密鑰提供給傳送告警的工具，再選擇 **Retire old secret**。

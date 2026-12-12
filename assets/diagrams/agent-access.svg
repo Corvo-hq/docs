@@ -12,14 +12,14 @@
 <text x="61" y="194" font-size="17" fill="#62656b" font-weight="400" text-anchor="start">Grant access to selected repositories</text>
 <path d="M270 217V256" fill="none" stroke="#315fbd" stroke-width="2" marker-end="url(#arrow)"/>
 <rect x="40" y="266" width="460" height="85" rx="6" fill="#fafafa" stroke="#dadce0"/>
-<text x="61" y="299" font-size="22" fill="#202124" font-weight="600" text-anchor="start">Agent environment</text>
+<text x="61" y="299" font-size="22" fill="#202124" font-weight="600" text-anchor="start">Repos Corvo works in</text>
 <text x="61" y="329" font-size="17" fill="#62656b" font-weight="400" text-anchor="start">Prepare repositories and setup commands</text>
 <text x="596" y="165" font-size="24" fill="#202124" font-weight="600" text-anchor="start">Permissions</text>
 <text x="596" y="199" font-size="18" fill="#62656b" font-weight="400" text-anchor="start">Allow or block Git / GitHub actions</text>
 <path d="M596 225L960 225" stroke="#dadce0" fill="none"/>
 <text x="596" y="262" font-size="18" fill="#202124" font-weight="400" text-anchor="start">For a draft fix PR:</text>
-<text x="596" y="296" font-size="19" fill="#202124" font-weight="400" text-anchor="start">Create branch · Commit</text>
-<text x="596" y="329" font-size="19" fill="#202124" font-weight="400" text-anchor="start">Push · Create draft PR</text>
+<text x="596" y="296" font-size="19" fill="#202124" font-weight="400" text-anchor="start">Create branches · Commit</text>
+<text x="596" y="329" font-size="19" fill="#202124" font-weight="400" text-anchor="start">Push · Open draft PRs</text>
 <path d="M40 377L960 377" stroke="#dadce0" fill="none"/>
 <text x="40" y="414" font-size="17" fill="#62656b" font-weight="400" text-anchor="start">MCP tools use their own server credentials and access rules.</text>
 </g></svg>

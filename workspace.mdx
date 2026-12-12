@@ -3,26 +3,26 @@ title: "Workspace and members"
 description: "Invite teammates and manage workspace access."
 ---
 
-Corvo settings and integrations belong to a workspace. Use the switcher at the top of the sidebar to move between workspaces or create one. Each workspace has its own members, integrations, agent settings, and investigations.
+Corvo settings and connectors belong to a workspace. Use the switcher at the top of the sidebar to move between workspaces or select **Create workspace**; you become the new workspace's admin. If you sign in without a workspace, Corvo asks you to create one; to join your team's workspace instead, ask one of its admins to invite you. Each workspace has its own members, connectors, agent settings, and investigations.
 
 ## Invite a member
 
-1. Open **Members** in the workspace sidebar.
-2. Under **Invite**, enter the person's email address and choose **Viewer**, **Editor**, or **Admin**.
-3. Select **Send invite**. The page lists pending invitations separately from members. Invitation links work for seven days; sending another invite to the same address replaces the earlier link.
+1. Open **Settings → Members**.
+2. Select **Invite member**. Enter the person's email address and choose **Viewer**, **Editor**, or **Admin** under **Role**.
+3. Select **Send invite**. Invitations appear on the **Pending** tab, separately from members. The link expires in seven days. To send a new link to the same address, select **Resend** on its pending invitation; only the newest link works. **Revoke invite** cancels it.
 
-<Frame caption="Choose the role before sending the invitation.">
+<Frame caption="An earlier version of the invite form. Invitations now use the Invite member dialog, with the role chosen in the same way.">
   ![Invite form with email, a role selector, and Send invite](/assets/screenshots/workspace-invite.webp)
 </Frame>
 
-An admin can change a member's role or remove access from **Members**.
+An admin can change a member's role or remove access from **Members**. Any member can leave the workspace. A workspace needs at least one admin.
 
 ## Choose a role
 
 | Role | Access |
 | --- | --- |
 | Viewer | View workspace data and use the agent. |
-| Editor | Viewer access plus managing instructions, skills, memory, and MCP servers. |
-| Admin | Editor access plus managing members, integrations, and agent permissions. |
+| Editor | Viewer access plus managing instructions, skills, memory, MCP servers, the time zone, and the report schedule, and closing or muting investigations. |
+| Admin | Editor access plus managing members, connectors, and agent permissions, and the workspace's name, URL, and deletion. |
 
 Grant Admin only to people who should control connected accounts and the agent's allowed operations. See [Agent permissions](/how-corvo-works/agent-permissions) for the separate Git and GitHub switches.

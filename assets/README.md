@@ -29,7 +29,9 @@ The screenshots retain the real interface, button labels, and connection states.
 | `investigation-alerts.webp` | `c3-investigation.mp4` | 01:50.4 | Alert entries and detail sections; service URL hidden |
 | `memory-review.webp` | `c3-memory.mp4` | 00:07.2 | Review controls and pending proposal; fact content hidden |
 
-`investigations.png` and `gcp-sources.png` come from the same recording set and were introduced in the first docs refresh. `reports-list.png` is an existing capture retained because its Report history layout and controls still match the product; its date and data are examples. The previous report detail and cropped Memory PNGs have been replaced by the WebP captures above.
+`investigations.png` and `gcp-sources.png` come from the same recording set and were introduced in the first docs refresh. `reports-list.png` is an existing capture; its date and data are examples. The previous report detail and cropped Memory PNGs have been replaced by the WebP captures above.
+
+As of the 2026-12-12 update, every screenshot above except `discord-conversation.webp` shows an earlier version of the interface. They are kept until they can be retaken, and their captions say they show an earlier version. The page text follows the current product.
 
 ## Diagrams
 
@@ -40,8 +42,8 @@ Each SVG has an English version and a Traditional Chinese `-zh` version, with ac
 | `investigation-pipeline` | Shows alerts joining investigations by likely cause, including a later recurrence. |
 | `gcp-architecture` | Separates outbound log delivery from investigation read access across the project boundary. |
 | `gcp-iam` | Shows the different principals and scopes of the two IAM grants. |
-| `telegram-bots` | Distinguishes Agent bot conversations from Notify bot updates and web links. |
-| `discord-conversations` | Distinguishes channel mentions from investigation threads opened by alert replies. |
-| `agent-access` | Separates repository access, environment preparation, and permitted Git/GitHub actions. |
+| `telegram-bots` | Distinguishes Chat bot conversations from Alerts bot updates and web links. |
+| `discord-conversations` | Distinguishes channel mentions from each alert's investigation thread. |
+| `agent-access` | Separates repository access, the repos Corvo works in, and permitted Git/GitHub actions. |
 
 Use white, ink, gray, and one blue accent. Keep connectors meaningful and labels readable at the documentation column width. Preview both languages after changing a diagram; translating text can change its width.

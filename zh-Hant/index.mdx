@@ -3,9 +3,9 @@ title: "Corvo 文件"
 description: "連接服務，追蹤正式環境錯誤的調查進度。"
 ---
 
-Corvo 接收你選定的 Google Cloud 錯誤日誌，將相關告警整理成調查，並使用已連接的儲存庫與雲端資料找出原因。調查結果可能是分析報告，也可能附上修正用的草稿 Pull Request。
+Corvo 接收已連接來源傳來的告警（例如你選定的 Google Cloud 錯誤日誌），將相關告警整理成調查，並使用已連接的儲存庫與雲端資料找出原因。調查結果可能是一份解答，也可能附上修正用的草稿 Pull Request。
 
-<Frame caption="Investigations 將相關告警與最新調查結果整理在一起。">
+<Frame caption="Investigations 將相關告警與最新調查結果整理在一起。此為舊版列表，顯示的分頁與目前不同。">
   ![Corvo 調查列表](/assets/screenshots/investigations.png)
 </Frame>
 
@@ -17,11 +17,11 @@ Corvo 接收你選定的 Google Cloud 錯誤日誌，將相關告警整理成調
     閱讀調查結果、查看告警並審查修正提案。
   </Card>
   <Card title="設定 Agent" href="/zh-Hant/features/agent-settings">
-    管理指示、技能、外部工具與記憶。
+    管理指示、技能、記憶、權限與 MCP 伺服器。
   </Card>
   <Card title="團隊協作" href="/zh-Hant/workspace">
-    邀請成員，設定誰可以管理整合與權限。
+    邀請成員，設定誰可以管理連接器與權限。
   </Card>
 </CardGroup>
 
-目前可選擇 Cloud Run、GKE 和 Compute Engine 日誌來源。串流範圍與存取權的設定方式，請參閱 [Google Cloud 設定](/zh-Hant/integrations/google-cloud)。
+Google Cloud 目前可選擇 Cloud Run、GKE 和 Compute Engine 日誌來源。串流範圍與存取權的設定方式，請參閱 [Google Cloud 設定](/zh-Hant/integrations/google-cloud)。Corvo 也能接收來自 Grafana、AWS CloudWatch、Azure Monitor，或任何可傳送 Webhook 之工具的告警；請參閱[其他告警來源](/zh-Hant/integrations/other-sources)。

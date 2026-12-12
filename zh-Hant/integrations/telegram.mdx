@@ -1,67 +1,60 @@
 ---
 title: "Telegram"
-description: "連接負責對話的 Agent bot，以及負責調查通知的 Notify bot。"
+description: "連接負責調查告警的 Alerts bot，以及負責對話的 Chat bot。"
 ---
 
-Telegram 使用兩個 Bot。Agent bot 負責回答問題與執行任務；Notify bot 負責傳送調查更新。Corvo 介面分別稱它們為 **chat bot** 與 **alerts bot**。
+Telegram 使用兩個 Bot。**Alerts bot** 負責傳送調查告警與每日報告；**Chat bot** 負責回答問題與執行任務。
 
 | Bot | 用途 | 使用位置 |
 | --- | --- | --- |
-| Agent bot（chat bot） | 接收你的要求，執行 Agent，再回覆結果。 | 已綁定的私訊或群組。在群組中，請提及這個 Bot 或回覆它的訊息。 |
-| Notify bot（alerts bot） | 傳送調查告警與進度。回覆已追蹤的告警時，會取得該調查的 Corvo 網頁連結。 | 另外綁定的私訊或群組。回覆這個 Bot 不會直接執行 Agent 任務。 |
+| Alerts bot | 傳送調查告警、進度與每日報告。回覆已追蹤的告警時，會取得該調查的 Corvo 網頁連結。 | 另外連接的私訊或群組。回覆這個 Bot 不會直接執行 Agent 任務。 |
+| Chat bot | 接收你的要求，執行 Agent，再回覆結果。 | 已連接的私訊或群組。在群組中，請提及這個 Bot 或回覆它的訊息。 |
 
 <Frame caption="兩個連接分別負責對話與告警通知。">
-  ![提問交給 Agent bot，調查通知由 Notify bot 傳送](/assets/diagrams/telegram-bots-zh.svg)
+  ![提問交給 Chat bot，調查通知由 Alerts bot 傳送](/assets/diagrams/telegram-bots-zh.svg)
 </Frame>
 
-管理員可從 **Integrations → Telegram bot** 設定。每個工作區各有一個 Agent bot 目的地及 Notify bot 目的地，兩者可使用同一群組，也可分開設定。
+管理員可從 **Connectors** 設定：在 **Notifications and chat** 下選擇 **Telegram**。每個工作區各有一個 Alerts bot 目的地及 Chat bot 目的地，兩者可使用同一群組，也可分開設定，連接順序不限。
 
-## 1. 連接 Agent bot
+## 連接 Bot
 
-<Frame caption="先選擇要在私訊或群組中與 Agent bot 對話。">
+Telegram 頁面會列出 **Alerts** 與 **Chat**，各有自己的 **Connect** 按鈕。為要設定的 Bot 選擇 **Connect**，再選擇 **Direct message** 或 **Group**。
+
+<Frame caption="舊版 Telegram 連接器畫面，當時 Alerts 與 Chat 的連接尚未分開列出。">
   ![尚未綁定的 Telegram 整合，顯示 DM 與 Group 按鈕](/assets/screenshots/telegram-start.webp)
 </Frame>
 
 連接私訊：
 
-1. 選擇 **DM**。對話框會預選 **Direct message**。
-2. 選擇 **Open DM in Telegram**，或掃描 QR code。
-3. 在 Telegram 選擇 **Start**，將綁定 Token 傳給 Agent bot。
-4. 回到 Corvo，確認卡片顯示 **DM CONNECTED**。
+1. 選擇 **Direct message**。
+2. 選擇 **Open Telegram**，或掃描 QR code。
+3. 在 Telegram 選擇 **Start**。若無法使用，請複製 Corvo 顯示的 `/start` 指令，傳送給 Bot。
+4. 回到 Corvo。連接成功後對話框會自動關閉，該列會顯示這個私訊。
 
 連接群組：
 
-1. 選擇 **Group**，再選擇對話框中的 **Add bot to group**。
+1. 選擇 **Group**，再選擇對話框中的 **Add to group**。
 2. 在 Telegram 選取群組並完成加入 Bot 的流程。若 Bot 已在群組中，複製 Corvo 顯示的 `/bind@…` 指令，傳送到該群組。
-3. 等 Bot 確認成功，回到 Corvo 檢查 **GROUP CONNECTED**。
+3. 等 Bot 確認成功，回到 Corvo，確認該列顯示這個群組。
 
-連結與綁定指令的有效時間為三分鐘。若已過期或已使用，請重新開啟對話框取得新的 Token。
+代碼的有效時間為三分鐘。若已過期，請選擇 **Get a new code**。
 
-## 2. 連接 Notify bot
-
-Agent bot 連接成功後，卡片會出現 **Connect alerts bot**。
-
-<Frame caption="GROUP CONNECTED 代表 Agent bot 已連接；Connect alerts bot 用來設定第二個 Bot。">
-  ![Agent bot 已連接，卡片顯示 Connect alerts bot 按鈕](/assets/screenshots/telegram-chat-connected.webp)
-</Frame>
-
-1. 選擇 **Connect alerts bot**。
-2. 選擇要接收調查通知的 **Direct message** 或 **Group chat**。
-3. 私訊請選擇 **Open alerts bot in Telegram**，再按 **Start**。群組請選擇 **Add alerts bot to group**；若 Bot 已在群組中，使用這個對話框提供的 Notify bot 綁定指令。
-4. 回到 Corvo，確認 Agent bot 的狀態旁，同時出現 **ALERTS BOT**（私訊）或 **ALERTS GROUP**（群組）。
-
-<Frame caption="Notify bot 使用獨立的連結與綁定指令；圖中的 QR code 和 Token 已遮蔽。">
+<Frame caption="舊版 Alerts bot 連接對話框；圖中的 QR code 和 Token 已遮蔽。">
   <img src="/assets/screenshots/telegram-notify-dialog.webp" alt="Connect alerts bot 對話框，可選私訊或群組" width="480" />
 </Frame>
 
-<Frame caption="兩個 Bot 均已連接：GROUP CONNECTED 負責對話，ALERTS GROUP 負責通知。">
+<Frame caption="舊版連接器畫面，只有 Chat bot 已連接到群組。">
+  ![Agent bot 已連接，卡片顯示 Connect alerts bot 按鈕](/assets/screenshots/telegram-chat-connected.webp)
+</Frame>
+
+<Frame caption="舊版連接器畫面，兩個 Bot 均已連接到群組。">
   ![Telegram 整合同時顯示 Group connected 與 Alerts group](/assets/screenshots/telegram-connected.webp)
 </Frame>
 
 ## 確認告警會送到哪裡
 
-若已綁定 Discord 告警頻道，調查告警會優先送到 Discord。否則使用 Telegram Notify bot 的目的地；若 Notify bot 尚未連接，則回退到 Agent bot 的目的地。告警會送到依此順序選出的目的地，不會同時廣播到所有整合。
+告警與每日報告會傳送到每個已連接的聊天目的地：Telegram Alerts bot 的目的地、已連接的 Discord 頻道，以及已連接的 Slack 頻道。在 Telegram 中只有 Alerts bot 會傳送這些內容；若只連接 Chat bot，Telegram 不會收到告警。
 
-若沒有收到通知，請檢查上述順序及 Telegram 的兩個狀態標籤。需要更換 Telegram 設定時，選擇 **Disconnect**，再依序連接 Agent bot 與 Notify bot。Disconnect 會清除兩個 Telegram 連接。
+若沒有收到通知，請確認 Alerts bot 已連接，並查看 **Last delivery**。選擇 **Send test** 可傳送測試訊息。需要更換目的地時，在該列選擇 **Disconnect group** 或 **Disconnect chat**，再重新連接。兩個 Bot 需分別中斷連接。
 
 提及、回覆與指令的用法，請參閱 [Telegram 對話](/zh-Hant/features/telegram)。

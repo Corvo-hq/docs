@@ -1,38 +1,41 @@
 ---
 title: "GitHub"
-description: "Install the GitHub App and prepare repositories in the agent environment."
+description: "Install the GitHub App and prepare the repos Corvo works in."
 ---
 
-GitHub setup has two stages. The **Corvo GitHub App** determines which repositories may be accessed. **Agent environment** selects the repositories Corvo prepares for agent runs.
+GitHub setup has two stages. The Corvo GitHub App (the **GitHub App** row) determines which repositories may be accessed. **Repos Corvo works in** selects the repositories Corvo prepares for agent runs. An admin manages both.
 
 ## Install the Corvo GitHub App
 
-1. Open **Integrations → GitHub**.
-2. Select **Install the Corvo GitHub App**.
-3. Choose the GitHub account and the repositories the App may access. An organization may require administrator approval.
-4. Return to Corvo and check for **CONNECTED**.
+1. Open **Connectors → GitHub** and select **Connect**.
+2. Install the Corvo GitHub App.
+3. Choose the GitHub account and the repositories the App may access. For an organization, an owner of that organization connects the installation. If another member installs it, GitHub sends the owners a request and Corvo shows **Waiting for organization owner approval.** After an owner approves it, the owner selects **Connect** in Corvo to link it.
+4. Return to Corvo and check that the **GitHub App** row shows the account it is installed on.
 
-Use **Add or configure repositories** to change the App installation later. Giving the App access to every repository does not add every repository to the agent environment.
+Use **Change on GitHub** under **Repos Corvo can reach** to change the App installation later. Giving the App access to every repository does not add every repository to **Repos Corvo works in**.
 
-## Prepare the agent environment
+## Prepare the repos Corvo works in
 
-1. In **Agent environment**, select **Add repo** and choose a repository available to the App. Repeat for each repository Corvo should use.
-2. Enter a setup command for each repository. Corvo runs it from the repository root on a clean machine with Node, Git, and `gh`. Install the package manager and dependencies your project needs. For example, a pnpm repository may use:
+1. Under **Repos Corvo works in**, select **Pick repos** and tick each repository available to the App that Corvo should use.
+2. Enter a setup command for each repository. Corvo may suggest one from the repository's files. It runs from the repository root on a clean machine with Node, npm, pnpm, yarn, Git, `gh`, `gcloud`, and `rg` installed. Install any other dependencies your project needs. For example, a pnpm repository may use:
 
    ```sh
-   npm install -g pnpm
    pnpm install --frozen-lockfile
    ```
 
-3. Select **Save & build**. Corvo runs each setup command and prepares an environment snapshot.
-4. Wait for **READY**. Runs start from that snapshot and fetch the latest code.
+3. Select **Save and build**. Corvo runs each setup command and prepares an environment snapshot.
+4. Wait for each repository to show **Ready**. Runs start from that snapshot and fetch the latest code.
 
-<Frame caption="Add repositories, set their setup commands, and build until the environment shows READY. Repository names are hidden.">
+<Frame caption="An earlier version of this section. Repository names are hidden.">
   ![Agent environment with two repositories, setup commands, READY, and Save and build](/assets/screenshots/agent-environment.webp)
 </Frame>
 
-If setup fails, read the log for the affected repository, fix its command, and run **Save & build** again. After changing repositories or setup commands, rebuild the environment so the next run uses the new configuration.
+If a build fails, read the build output for the affected repository, fix its command in **Pick repos**, and select **Save and build**. **Rebuild** runs the saved commands again, for example after a temporary failure. Changing repositories or setup commands in **Pick repos** and selecting **Save and build** starts a new build, so the next run uses the new configuration.
+
+In these repositories, Corvo reads each directory's `AGENTS.md`, or `CLAUDE.md` when there is none, from the default branch the first time it works there.
 
 ## Review a fix PR
 
-A completed investigation can report findings without changing code. If the agent opens a PR, review the proposed change and test results in GitHub. The [Permissions](/how-corvo-works/agent-permissions) page controls Git and GitHub operations separately from the App installation.
+A completed investigation can report findings without changing code. If the agent opens a draft PR, review the proposed change and test results in GitHub. The [Permissions](/how-corvo-works/agent-permissions) page controls Git and GitHub operations separately from the App installation.
+
+**Disconnect GitHub** stops Corvo reading code and opening PRs. Open PRs stay on GitHub, and the GitHub App stays installed until you remove it on GitHub.

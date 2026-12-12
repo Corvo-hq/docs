@@ -3,9 +3,9 @@ title: "Corvo documentation"
 description: "Connect your services and follow production errors through an investigation."
 ---
 
-Corvo receives selected Google Cloud error logs, groups related alerts into investigations, and uses your connected repositories and cloud data to find the cause. An investigation can end with a report or a draft fix pull request.
+Corvo receives alerts from your connected sources, such as selected Google Cloud error logs, groups related alerts into investigations, and uses your connected repositories and cloud data to find the cause. An investigation can end with an answer or a draft fix pull request.
 
-<Frame caption="Investigations bring related alerts and their latest results together.">
+<Frame caption="Investigations bring related alerts and their latest results together. This earlier version of the list shows different tabs.">
   ![Investigations list in Corvo](/assets/screenshots/investigations.png)
 </Frame>
 
@@ -17,11 +17,11 @@ Corvo receives selected Google Cloud error logs, groups related alerts into inve
     Read findings, inspect alerts, and review proposed fixes.
   </Card>
   <Card title="Configure the agent" href="/features/agent-settings">
-    Manage instructions, skills, external tools, and memory.
+    Manage instructions, skills, memory, permissions, and MCP servers.
   </Card>
   <Card title="Work with your team" href="/workspace">
-    Invite members and choose who can change integrations and permissions.
+    Invite members and choose who can change connectors and permissions.
   </Card>
 </CardGroup>
 
-Corvo currently supports Cloud Run, GKE, and Compute Engine log sources. See [Google Cloud setup](/integrations/google-cloud) for the exact streaming scope and access requirements.
+For Google Cloud, Corvo currently supports Cloud Run, GKE, and Compute Engine log sources. See [Google Cloud setup](/integrations/google-cloud) for the exact streaming scope and access requirements. Corvo can also receive alerts from Grafana, AWS CloudWatch, Azure Monitor, or any tool that can send a webhook; see [Other alert sources](/integrations/other-sources).

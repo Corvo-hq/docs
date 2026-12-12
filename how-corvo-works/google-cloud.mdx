@@ -4,7 +4,7 @@ description: "See how alert delivery and investigation read access work."
 ---
 
 <Frame caption="Alert streaming and investigation access use separate identities">
-  ![Google Cloud logs reach Corvo through a selected log sink; Corvo separately impersonates a read-only service account](/assets/diagrams/gcp-architecture.svg)
+  ![Google Cloud logs reach Corvo through a selected log sink; Corvo separately impersonates a service account in your project](/assets/diagrams/gcp-architecture.svg)
 </Frame>
 
 ## Alert delivery
@@ -15,6 +15,6 @@ The sink's inclusion filter controls which entries leave the project. Selecting 
 
 ## Investigation access
 
-The `corvo-agent` service account lives in your project and has the read roles selected during onboarding. Corvo's runtime identity has **Service Account Token Creator** on that account, so it can obtain a short-lived token and read available evidence. It does not need a downloaded service account key.
+The Corvo service account lives in your project and has the roles selected during onboarding. Its ID, shown in the setup wizard, is unique to your workspace; workspaces connected earlier may use `corvo-agent`. All roles are read-only except Cloud Trace User, which can also edit trace scopes and reports. Corvo's runtime identity has **Service Account Token Creator** on that account, so it can obtain a short-lived token and read available evidence. It does not need a downloaded service account key.
 
-The sink writer's publishing permission and `corvo-agent`'s read roles are independent. Stopping streaming removes the writer's access to Corvo's destination; it does not remove the sink or the read roles. See [Google Cloud setup](/integrations/google-cloud) for the exact Console steps.
+The sink writer's publishing permission and the service account's roles are independent. Stopping streaming removes the writer's access to Corvo's destination; it does not remove the sink or the account's roles. See [Google Cloud setup](/integrations/google-cloud) for the exact Console steps.

@@ -5,11 +5,13 @@ description: "How Corvo handles redelivery and recurring errors."
 
 Corvo avoids storing the same Cloud Logging entry twice when Pub/Sub redelivers it with the same `insertId`. Other occurrences are retained, even when they have the same error fingerprint. They can be counted in a report and assigned to an investigation.
 
-After a collection window closes, the orchestrator groups alerts by likely cause. It can give new alerts to an existing investigation, allowing its agent to use what it learned earlier, or start a new one. A past PR may inform that decision, but an open PR does not automatically suppress a new alert or agent run.
+If the same error, from the same revision, repeats within 55 minutes after an open investigation last looked at it, Corvo adds the alert to that investigation without a new run or notification. A sudden flood of alerts, or a fix merged since then, still starts a run. Muting an investigation also stops runs while its alerts keep counting.
 
-**Example:** A service writes the same exception seven times across several windows. Corvo keeps the seven occurrences and may show them under one continuing investigation. The agent can check whether the cause or impact has changed. It may report the recurrence without opening another PR.
+After a collection window closes, the orchestrator groups the remaining alerts by likely cause. It can give new alerts to an existing investigation, allowing its agent to use what it learned earlier, or start a new one. A past PR may inform that decision, but an open PR does not automatically suppress a new alert or agent run.
 
-<Frame caption="Seven occurrences are kept as seven entries under one investigation.">
+**Example:** A service writes the same exception seven times across several windows. Corvo keeps the seven occurrences and may show them under one continuing investigation. The agent can check whether the cause or impact has changed. Repeats within 55 minutes are added without a new run. It may report the recurrence without opening another PR.
+
+<Frame caption="An earlier version of the details panel. Seven occurrences are kept under one investigation.">
   <img src="/assets/screenshots/investigation-alerts.webp" alt="Seven alert entries grouped under one investigation" width="360" />
 </Frame>
 

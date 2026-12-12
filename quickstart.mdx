@@ -3,43 +3,43 @@ title: "Quickstart"
 description: "Connect a channel, GitHub, and Google Cloud to start investigations."
 ---
 
-You need a Corvo workspace, access to a GitHub App installation, and permission to configure IAM and a log sink in your Google Cloud project. An admin manages integrations; see [Workspace roles](/workspace).
+You need a Corvo workspace, access to a GitHub App installation, and permission to configure IAM and a log sink in your Google Cloud project. If you have no workspace yet, create one after signing in, or ask an admin to invite you. An admin manages connectors; see [Workspace roles](/workspace).
 
 ## 1. Connect a notification channel
 
-Open **Integrations** and [connect Telegram](/integrations/telegram) or [bind a Discord channel](/integrations/discord). For Telegram, bind the Agent bot for conversations, then select **Connect alerts bot** to bind the Notify bot for alerts. A bound Discord channel takes priority for alerts; otherwise Corvo uses the Notify bot, falling back to the Agent bot when needed.
+Open **Connectors**. Under **Notifications and chat**, [connect Telegram](/integrations/telegram), [connect Discord](/integrations/discord), or [connect Slack](/integrations/slack). For Telegram, connect the **Alerts bot** to receive alerts and the **Chat bot** to ask questions. Alerts and the daily report go to each connected chat; Telegram's Chat bot only answers questions.
 
-**Check:** Telegram shows the connected chat and alerts destinations, or Discord shows **CHANNEL BOUND**.
+**Check:** The chat's row names where alerts go, such as **Alerts to** a Telegram group or **Alerts and chat in** a Discord channel. **Send test** on the chat's page confirms delivery.
 
-<Frame caption="Telegram is ready when both the chat connection and alerts connection appear.">
+<Frame caption="An earlier version of the Telegram connector. The current page lists the Alerts and Chat connections separately.">
   ![Telegram with Group connected and Alerts group badges](/assets/screenshots/telegram-connected.webp)
 </Frame>
 
 ## 2. Prepare GitHub
 
-Open **Integrations → GitHub** and install the Corvo GitHub App. Select the GitHub account and repositories it may access. Then, under **Agent environment**:
+Open **Connectors → GitHub**, select **Connect**, and install the Corvo GitHub App. Select the GitHub account and repositories it may access. For an organization, an owner of that organization connects the installation. Then, under **Repos Corvo works in**:
 
-1. Select **Add repo** for each repository Corvo should work in.
-2. Enter a setup command for each repository. It runs from the repository root on a machine with Node, Git, and `gh`; install any other tools your project needs.
-3. Select **Save & build**. Wait until the environment shows **READY**.
+1. Select **Pick repos** and tick each repository Corvo should work in.
+2. Enter a setup command for each repository. It runs from the repository root on a machine with Node, npm, pnpm, yarn, Git, `gh`, `gcloud`, and `rg`; install any other tools your project needs.
+3. Select **Save and build**. Wait until each repository shows **Ready**.
 
-The App installation sets the access ceiling. The agent environment selects the repositories Corvo prepares for its runs. See [GitHub setup](/integrations/github) for changes and troubleshooting.
+The App installation sets the access ceiling. **Repos Corvo works in** selects the repositories Corvo prepares for its runs. See [GitHub setup](/integrations/github) for changes and troubleshooting.
 
 ## 3. Connect Google Cloud
 
-Open **Integrations → GCP Cloud Logging → Manage**. Enter the project ID. Cloud Logging read access is required; choose any optional Cloud Run, Cloud Monitoring, or Cloud Trace read access the agent needs. Follow the six-step wizard:
+Open **Connectors** and select **Connect** on **Google Cloud**. Enter the project ID. Cloud Logging read access is always on; choose any optional Cloud Run, Cloud Monitoring, or Cloud Trace access the agent needs. Then complete the six steps. Steps 1–4 can run as one script in Cloud Shell or be done in the Console:
 
 1. Enable the listed APIs.
-2. Create or reuse the `corvo-agent` service account. Do not create a key.
-3. Grant that account the read roles listed in Corvo.
-4. On `corvo-agent`, open **Principals with access** and grant the Corvo runtime principal **Service Account Token Creator**.
-5. Select **Bind & Verify** and wait for every check to pass.
-6. Choose a minimum severity and at least one Cloud Run, GKE, or Compute Engine source. Create the `corvo-alert-sink` with the destination and inclusion filter Corvo shows, or use its **Script · gcloud** mode. Select **Connect**, then **Finish**.
+2. Create the service account named in the wizard. Do not create a key.
+3. Grant that account the roles listed in Corvo.
+4. On that account (not on the project), grant Corvo's service account **Service Account Token Creator**.
+5. Select **Check setup** and wait for every check to pass.
+6. Choose at least one Cloud Run, GKE, or Compute Engine source and a minimum severity. Run the Cloud Shell command Corvo shows to create the `corvo-alert-sink`, then select **Check streaming**.
 
-The read-access choices in the first screen are separate from the log sources in step 6. Select only the resources whose logs should leave your project. See [Google Cloud setup](/integrations/google-cloud) for detailed Console steps.
+The read-access choices in the first screen are separate from the log sources in step 6. Select only the resources whose logs should leave your project. See [Google Cloud setup](/integrations/google-cloud) for detailed steps.
 
-**Check:** The project shows **CONNECTED**, alert streaming shows **STREAMING**, and the active filter matches your chosen sources.
+**Check:** On the Google Cloud page, **Alert streaming** starts with **On**, and **Services Corvo watches** matches your chosen sources. If the severity is WARNING or ERROR, run the **Send a test error** command to try it.
 
 ## 4. Follow an investigation
 
-When a matching error arrives, open **Investigations**. Corvo groups alerts with a shared cause and shows the investigation's status, alerts, findings, Cloud Logging link, and any recorded PR. A completed investigation may have no PR. See [Investigations](/features/incident-response).
+When a matching error arrives, open **Investigations**. Corvo groups alerts with a shared cause and shows the investigation's status, alert count, errors, Cloud Logging link, and any recorded PR. A completed investigation may have no PR. See [Investigations](/features/incident-response).

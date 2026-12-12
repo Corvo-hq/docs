@@ -3,43 +3,43 @@ title: "快速入門"
 description: "連接通知管道、GitHub 和 Google Cloud，開始接收調查結果。"
 ---
 
-開始前，請確認你有 Corvo 工作區、GitHub App 安裝權限，以及設定 Google Cloud 專案 IAM 與日誌接收器的權限。整合設定由管理員操作；角色權限請參閱[工作區](/zh-Hant/workspace)。
+開始前，請確認你有 Corvo 工作區、GitHub App 安裝權限，以及設定 Google Cloud 專案 IAM 與日誌接收器的權限。若還沒有工作區，可在登入後建立，或請管理員邀請你加入。連接器設定由管理員操作；角色權限請參閱[工作區](/zh-Hant/workspace)。
 
 ## 1. 連接通知管道
 
-開啟 **Integrations**，選擇[連接 Telegram](/zh-Hant/integrations/telegram) 或[綁定 Discord 頻道](/zh-Hant/integrations/discord)。Telegram 先連接 Agent bot（對話用），再按 **Connect alerts bot** 連接 Notify bot（告警用）。若同時綁定 Discord，告警會優先送到 Discord；否則使用 Notify bot，尚未連接時才使用 Agent bot。
+開啟 **Connectors**，在 **Notifications and chat** 下選擇[連接 Telegram](/zh-Hant/integrations/telegram)、[連接 Discord](/zh-Hant/integrations/discord) 或[連接 Slack](/zh-Hant/integrations/slack)。Telegram 要連接 **Alerts bot** 接收告警，並連接 **Chat bot** 提問。告警與每日報告會送到每個已連接的聊天室；Telegram 的 Chat bot 只負責回答問題。
 
-**確認**：Telegram 顯示已連接的對話與告警目的地，或 Discord 顯示 **CHANNEL BOUND**。
+**確認**：聊天目的地所在列會顯示告警送往何處，例如 **Alerts to** 某個 Telegram 群組，或 **Alerts and chat in** 某個 Discord 頻道。在該目的地的頁面選擇 **Send test**，可確認訊息能否送達。
 
-<Frame caption="Telegram 完成設定後，會同時顯示對話與告警的連線狀態。">
+<Frame caption="舊版 Telegram 連接器畫面。目前頁面會分別列出 Alerts 與 Chat 連線。">
   ![Telegram 顯示 Group connected 與 Alerts group 狀態](/assets/screenshots/telegram-connected.webp)
 </Frame>
 
 ## 2. 準備 GitHub
 
-開啟 **Integrations → GitHub**，安裝 Corvo GitHub App，並選擇可授權的帳號與儲存庫。接著在 **Agent environment**：
+開啟 **Connectors → GitHub**，選擇 **Connect**，安裝 Corvo GitHub App，並選擇可授權的帳號與儲存庫。若是組織帳號，須由該組織的擁有者連接安裝。接著在 **Repos Corvo works in**：
 
-1. 對每個要讓 Corvo 使用的儲存庫選擇 **Add repo**。
-2. 為每個儲存庫填寫設定指令。指令會從儲存庫根目錄執行；環境預先提供 Node、Git 與 `gh`，其他工具須由指令安裝。
-3. 選擇 **Save & build**，等狀態變成 **READY**。
+1. 選擇 **Pick repos**，勾選每個要讓 Corvo 使用的儲存庫。
+2. 為每個儲存庫填寫設定指令。指令會從儲存庫根目錄執行；環境預先提供 Node、npm、pnpm、yarn、Git、`gh`、`gcloud` 與 `rg`，其他工具須由指令安裝。
+3. 選擇 **Save and build**，等每個儲存庫都顯示 **Ready**。
 
-GitHub App 的安裝範圍是可存取的上限；Agent environment 才決定 Corvo 會預先準備哪些儲存庫。詳細操作請參閱 [GitHub 設定](/zh-Hant/integrations/github)。
+GitHub App 的安裝範圍是可存取的上限；**Repos Corvo works in** 才決定 Corvo 會預先準備哪些儲存庫。詳細操作請參閱 [GitHub 設定](/zh-Hant/integrations/github)。
 
 ## 3. 連接 Google Cloud
 
-開啟 **Integrations → GCP Cloud Logging → Manage**，輸入專案 ID。Cloud Logging 讀取權為必要項目；Cloud Run、Cloud Monitoring 和 Cloud Trace 的讀取權可依調查需求選擇。接著完成六個步驟：
+開啟 **Connectors**，在 **Google Cloud** 選擇 **Connect**，輸入專案 ID。Cloud Logging 讀取權固定開啟；Cloud Run、Cloud Monitoring 和 Cloud Trace 的存取權可依調查需求選擇。接著完成六個步驟。步驟 1–4 可在 Cloud Shell 執行一個指令碼完成，或在 Console 中操作：
 
 1. 啟用頁面列出的 API。
-2. 建立或沿用 `corvo-agent` 服務帳戶，不需建立金鑰。
-3. 將 Corvo 列出的讀取角色授予該帳戶。
-4. 在 `corvo-agent` 的 **Principals with access** 分頁，將 **Service Account Token Creator** 授予 Corvo 的執行身分。
-5. 選擇 **Bind & Verify**，等所有檢查通過。
-6. 選擇最低嚴重程度，以及至少一項 Cloud Run、GKE 或 Compute Engine 來源。依 Corvo 顯示的目的地與篩選條件建立 `corvo-alert-sink`；也可使用 **Script · gcloud** 模式。選擇 **Connect**，再選擇 **Finish**。
+2. 建立設定頁指定名稱的服務帳戶，不需建立金鑰。
+3. 將 Corvo 列出的角色授予該帳戶。
+4. 在該帳戶上（不是在專案上），將 **Service Account Token Creator** 授予 Corvo 的服務帳戶。
+5. 選擇 **Check setup**，等所有檢查通過。
+6. 選擇至少一項 Cloud Run、GKE 或 Compute Engine 來源，以及最低嚴重程度。執行 Corvo 顯示的 Cloud Shell 指令建立 `corvo-alert-sink`，再選擇 **Check streaming**。
 
-第一個畫面的讀取權選項與第六步的日誌串流範圍是兩回事。只選擇你要傳送至 Corvo 的資源。Google Cloud Console 的詳細操作請參閱 [Google Cloud 設定](/zh-Hant/integrations/google-cloud)。
+第一個畫面的讀取權選項與第六步的日誌串流範圍是兩回事。只選擇你要傳送至 Corvo 的資源。詳細操作請參閱 [Google Cloud 設定](/zh-Hant/integrations/google-cloud)。
 
-**確認**：專案顯示 **CONNECTED**，告警串流顯示 **STREAMING**，且 Active filter 符合所選來源。
+**確認**：在 Google Cloud 頁面，**Alert streaming** 以 **On** 開頭，且 **Services Corvo watches** 符合所選來源。最低嚴重程度為 WARNING 或 ERROR 時，可執行 **Send a test error** 指令實際測試。
 
 ## 4. 追蹤調查
 
-收到符合條件的錯誤後，開啟 **Investigations**。同一原因的告警會整理到一項調查。你可以查看狀態、告警、調查結果、Cloud Logging 連結及已記錄的 PR。調查完成後不一定會建立 PR。詳見[調查頁面](/zh-Hant/features/incident-response)。
+收到符合條件的錯誤後，開啟 **Investigations**。同一原因的告警會整理到一項調查。你可以查看狀態、告警數量、錯誤、Cloud Logging 連結及已記錄的 PR。調查完成後不一定會建立 PR。詳見[調查頁面](/zh-Hant/features/incident-response)。
