@@ -21,9 +21,12 @@ description: "將告警傳送到 Slack 頻道，並在 Slack 工作區向 Corvo 
 | --- | --- |
 | 停止正在執行的回合 | `/corvo stop` |
 | 從下一步調整執行方向 | `/corvo steer 先檢查日誌` |
+| 在頻道開始新對話 | `/corvo new` |
 | 要求每日報告 | `/corvo daily-report` |
 
-在告警的討論串中，請改為輸入 `@Corvo /stop` 或 `@Corvo /steer …`。
+在告警的討論串中，請改為輸入 `@Corvo /stop` 或 `@Corvo /steer …`。調查會保留自己的對話，因此不能在那裡開始新對話。
+
+使用 `/corvo new` 後，Corvo 不會再讀取該頻道先前的訊息；工作區的[記憶](/zh-Hant/features/memory)不受影響。若 Corvo 仍在處理該頻道的訊息，請等它完成，或先使用 `/corvo stop`。
 
 `/corvo daily-report` 的回覆只有你看得到。新產生的報告會送到告警所在的聊天；若 30 分鐘內已產生過，則只重送給你。詳見[每日報告](/zh-Hant/features/daily-reports)。
 

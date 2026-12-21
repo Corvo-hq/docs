@@ -31,4 +31,6 @@ This thread uses the investigation's conversation, including its prior work. A g
 
 Use `/stop` in the channel or thread whose active turn you want to stop. Use `/steer` and fill in **instruction** to change what Corvo should do from its next step, such as “Check the deployed revision before editing.” Normal follow-up messages can wait while a turn is running.
 
+Use `/new` in a channel to start a new conversation there. Corvo no longer reads the channel's earlier messages; the workspace's [memory](/features/memory) is not affected. If Corvo is still working on a message in the channel, wait for it to finish or use `/stop` first. `/new` does not work in an investigation thread, which keeps its own conversation.
+
 Use `/daily-report` to request a daily report. The reply is visible only to you, but a newly generated report is posted where your alerts go. See [Daily reports](/features/daily-reports).

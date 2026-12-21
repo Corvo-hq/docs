@@ -31,6 +31,9 @@ description: "向 Chat bot 提問，並從 Alerts bot 的告警查看調查進�
 | --- | --- |
 | 停止正在執行的回合 | `/stop` |
 | 從下一步調整執行方向 | `/steer 修改程式碼前先檢查日誌` |
+| 開始新對話 | `/new` |
 | 在已連接的私訊中要求每日報告 | `/daily_report` |
+
+使用 `/new` 後，Corvo 不會再讀取該私訊或群組先前的訊息；工作區的[記憶](/zh-Hant/features/memory)不受影響。若 Corvo 仍在處理那裡的訊息，請等它完成，或先傳送 `/stop`。
 
 若群組中有兩個 Bot，請將控制指令指定給 Chat bot，例如 `/stop@your_chat_bot`、`/steer@your_chat_bot 先檢查日誌`。請將使用者名稱換成工作區連接的 Bot。定期傳送方式請參閱[每日報告](/zh-Hant/features/daily-reports)。
