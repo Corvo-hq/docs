@@ -31,6 +31,9 @@ Select **Open in Corvo** to read the investigation. You can also reply to a trac
 | --- | --- |
 | Stop the active turn | `/stop` |
 | Change the instructions from the next step | `/steer Check the logs before changing code` |
+| Start a new conversation | `/new` |
 | Request a daily report in the connected DM | `/daily_report` |
+
+After `/new`, Corvo no longer reads the earlier messages in that DM or group; the workspace's [memory](/features/memory) is not affected. If Corvo is still working on a message there, wait for it to finish or send `/stop` first.
 
 In a group containing both bots, address control commands to the Chat bot, for example `/stop@your_chat_bot` and `/steer@your_chat_bot Check the logs first`. Replace the username with the bot connected to your workspace. See [Daily reports](/features/daily-reports) for scheduled delivery.
